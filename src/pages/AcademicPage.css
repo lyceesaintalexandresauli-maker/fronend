@@ -1,0 +1,106 @@
+.page-title .academic-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 405px;
+  padding: 48px 24px;
+  overflow: hidden;
+  background-color: #f7efe8;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #5b6d80;
+  isolation: isolate;
+}
+
+.academic-hero-inner {
+  box-sizing: border-box;
+  width: min(100%, 1120px);
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 16px 40px rgba(24, 37, 51, .16);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  text-align: center;
+}
+
+.academic-hero-inner h1 {
+  margin: 0 auto 16px;
+  color: #17324b;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+
+.academic-hero-lead {
+  color: #17324b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.academic-hero-highlight {
+  color: var(--brand-accent);
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-weight: 800;
+}
+
+.academic-hero-description {
+  max-width: 1080px;
+  margin: 0 auto;
+  color: #5b6d80;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.page-title .academic-hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+  padding: 0;
+  background: transparent;
+  color: #5b6d80;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.page-title .academic-hero-breadcrumb a {
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+
+.page-title .academic-hero-breadcrumb a:hover {
+  color: var(--brand-accent-hover);
+  text-decoration: underline;
+}
+
+.academic-hero-breadcrumb > span[aria-hidden="true"] {
+  color: #9aa8b4;
+}
+
+@media (max-width: 767.98px) {
+  .page-title .academic-hero {
+    min-height: 360px;
+    padding: 40px 20px;
+    background-position: center;
+  }
+
+  .academic-hero-inner h1 {
+    max-width: 620px;
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
+  }
+
+  .academic-hero-description {
+    max-width: 620px;
+  }
+
+  .page-title .academic-hero-breadcrumb {
+    margin-top: 24px;
+  }
+}
