@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import HeroTypingText from "./HeroTypingText";
 import "../pages/AcademicPage.css";
 
 export default function AcademicHero({
@@ -8,17 +10,40 @@ export default function AcademicHero({
   eyebrow,
   breadcrumbLabel,
   backgroundImage = "/assets/img/photos/csa1.jpg",
+  backgroundImages,
 }) {
   const [titleLead, ...titleRest] = String(title || "").trim().split(/\s+/);
+  const [backgroundImageIndex, setBackgroundImageIndex] = useState(0);
+  const slideshowImages = backgroundImages?.length ? backgroundImages : null;
+
+  useEffect(() => {
+    if (!slideshowImages || slideshowImages.length < 2) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setBackgroundImageIndex((index) => (index + 1) % slideshowImages.length);
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, [slideshowImages]);
 
   return (
     <div className="page-title" data-aos="fade">
       <section
         className="academic-hero"
-        style={{ backgroundImage: `url("${backgroundImage}")` }}
+        style={slideshowImages ? undefined : { backgroundImage: `url("${backgroundImage}")` }}
         aria-labelledby="academic-hero-title"
       >
+        {slideshowImages && (
+          <div
+            key={slideshowImages[backgroundImageIndex]}
+            className="academic-hero-slideshow-image"
+            style={{ backgroundImage: `url("${slideshowImages[backgroundImageIndex]}")` }}
+            aria-hidden="true"
+          />
+        )}
         <div className="academic-hero-inner">
+          <HeroTypingText />
           <h1 id="academic-hero-title">
             <span className="academic-hero-lead">{titleLead}</span>
             {titleRest.length > 0 ? (

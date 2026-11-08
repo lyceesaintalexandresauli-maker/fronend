@@ -12,8 +12,6 @@
 }
 
 .news-dashboard .page-title .academic-hero {
-  min-height: clamp(265px, 28vw, 350px);
-  padding: 24px 20px;
   background-position: center 45%;
 }
 
@@ -261,6 +259,7 @@
   height: 100%;
   min-height: 112px;
   object-fit: cover;
+  animation: newsImageSlideFade .75s ease both;
   transition: transform .25s ease;
 }
 
@@ -363,7 +362,17 @@
 .news-gallery-card img {
   z-index: 0;
   object-fit: cover;
+  animation: newsImageSlideFade .75s ease both;
   transition: transform .35s ease;
+}
+
+@keyframes newsImageSlideFade {
+  from {
+    opacity: .35;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .news-gallery-card-shade {
@@ -428,6 +437,13 @@
 .news-gallery-card:focus-visible {
   outline: 3px solid var(--brand-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-feed-image-link img,
+  .news-gallery-card img {
+    animation: none;
+  }
 }
 
 @media (max-width: 767.98px) {

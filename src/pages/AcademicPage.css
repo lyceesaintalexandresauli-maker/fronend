@@ -2,34 +2,76 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 405px;
-  padding: 48px 24px;
+  justify-content: flex-start;
+  height: clamp(360px, 54vw, 700px);
+  min-height: 360px;
+  padding: 0 24px;
   overflow: hidden;
-  background-color: #f7efe8;
+  background-color: #29271e;
   background-position: center 42%;
   background-repeat: no-repeat;
   background-size: cover;
-  color: #5b6d80;
+  color: #fff;
   isolation: isolate;
 }
 
+.page-title .academic-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 20, 25, .78), rgba(12, 20, 25, .52) 45%, rgba(12, 20, 25, .08) 100%);
+  content: "";
+}
+
+.academic-hero-slideshow-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: academicHeroSlideFade .9s ease both;
+}
+
+@keyframes academicHeroSlideFade {
+  from {
+    opacity: .35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .academic-hero-inner {
+  position: relative;
+  z-index: 0;
   box-sizing: border-box;
-  width: min(100%, 1120px);
+  width: min(100%, 1200px);
+  margin-inline: auto;
   padding: clamp(18px, 2.4vw, 30px);
-  border: 1px solid rgba(255, 255, 255, .72);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, .82);
-  box-shadow: 0 16px 40px rgba(24, 37, 51, .16);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  backdrop-filter: blur(12px) saturate(150%);
-  text-align: center;
+  background: transparent !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-align: left;
+}
+
+.app-shell .page-title .academic-hero-inner {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-hero-slideshow-image {
+    animation: none;
+  }
 }
 
 .academic-hero-inner h1 {
-  margin: 0 auto 16px;
-  color: #17324b;
+  max-width: 760px;
+  margin: 0 0 16px;
+  color: #fff;
   font-size: clamp(2.5rem, 5vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -.04em;
@@ -37,21 +79,21 @@
 }
 
 .academic-hero-lead {
-  color: #17324b;
+  color: #fff;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
 }
 
 .academic-hero-highlight {
-  color: var(--brand-accent);
+  color: #fff;
   font-family: "Poppins", "Segoe UI", sans-serif;
   font-weight: 800;
 }
 
 .academic-hero-description {
-  max-width: 1080px;
-  margin: 0 auto;
-  color: #5b6d80;
+  max-width: 650px;
+  margin: 0;
+  color: rgba(255, 255, 255, .92);
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   font-weight: 400;
   line-height: 1.65;
@@ -60,35 +102,40 @@
 .page-title .academic-hero-breadcrumb {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   margin-top: 32px;
   padding: 0;
   background: transparent;
-  color: #5b6d80;
+  color: rgba(255, 255, 255, .9);
   font-size: 1rem;
   font-weight: 600;
 }
 
 .page-title .academic-hero-breadcrumb a {
-  color: var(--brand-accent);
+  color: #fff;
   text-decoration: none;
 }
 
 .page-title .academic-hero-breadcrumb a:hover {
-  color: var(--brand-accent-hover);
+  color: #f1b18d;
   text-decoration: underline;
 }
 
 .academic-hero-breadcrumb > span[aria-hidden="true"] {
-  color: #9aa8b4;
+  color: rgba(255, 255, 255, .7);
 }
 
 @media (max-width: 767.98px) {
   .page-title .academic-hero {
-    min-height: 360px;
-    padding: 40px 20px;
+    height: 430px;
+    min-height: 0;
+    padding: 0 16px;
     background-position: center;
+  }
+
+  .page-title .academic-hero::before {
+    background: linear-gradient(90deg, rgba(12, 20, 25, .78), rgba(12, 20, 25, .42) 75%);
   }
 
   .academic-hero-inner h1 {

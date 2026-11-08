@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
 import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI } from "../api/services";
 import Seo from "../components/Seo";
+import HeroTypingText from "../components/HeroTypingText";
 import "./HomePage.css";
 
 const slides = [
@@ -174,6 +175,7 @@ export default function HomePage() {
           <p className="home-kicker" aria-label="Discipline, Excellence, Service">
             <span>Discipline</span><i aria-hidden="true">·</i><span>Excellence</span><i aria-hidden="true">·</i><span>Service</span>
           </p>
+          <HeroTypingText />
           <h1>Welcome to<br />Lycée St Alexandre Sauli<br />de Muhura</h1>
           <p>Quality education, moral formation, and practical training for future leaders.</p>
           <div className="home-hero-actions"><Link className="home-btn" to="/about">Explore Our School <i className="bi bi-arrow-right" /></Link><Link className="home-btn home-btn-outline" to="/academic">Learn More</Link></div>

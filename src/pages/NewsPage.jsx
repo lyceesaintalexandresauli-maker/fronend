@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Seo from "../components/Seo";
 import AcademicHero from "../components/AcademicHero";
@@ -70,6 +70,18 @@ const galleryImages = [
   },
 ];
 
+const newsImageSlides = [
+  ...galleryImages,
+  {
+    title: "Networking students learning at computers",
+    category: "Networking",
+    src: "/assets/img/photos/nit1.jpg",
+    alt: "Networking students learning at computers",
+  },
+];
+
+const heroSlideshowImages = galleryImages.map((image) => image.src);
+
 const newsItems = [
   {
     category: "Entertainment",
@@ -133,7 +145,7 @@ function NewsCard({ item }) {
   return (
     <article className="news-feed-card" id={item.category === "Entertainment" ? "entertainment" : undefined}>
       <Link to={item.href} className="news-feed-image-link" tabIndex={-1} aria-hidden="true">
-        <img src={item.image} alt={item.imageAlt} loading="lazy" />
+        <NewsSlideshowImage images={newsImageSlides} initialSrc={item.image} loading="lazy" />
       </Link>
       <div className="news-feed-copy">
         <span className="news-feed-category">{item.category}</span>
@@ -147,6 +159,34 @@ function NewsCard({ item }) {
   );
 }
 
+function NewsSlideshowImage({ images, initialSrc, loading = "lazy" }) {
+  const [slideIndex, setSlideIndex] = useState(() => {
+    const initialIndex = images.findIndex((image) => image.src === initialSrc);
+    return initialIndex === -1 ? 0 : initialIndex;
+  });
+  const currentImage = images[slideIndex];
+
+  useEffect(() => {
+    if (images.length < 2) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setSlideIndex((index) => (index + 1) % images.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [images]);
+
+  return (
+    <img
+      key={currentImage.src}
+      src={currentImage.src}
+      alt={currentImage.alt}
+      loading={loading}
+    />
+  );
+}
+
 function GalleryGrid() {
   return (
     <div className="news-gallery-grid">
@@ -156,7 +196,7 @@ function GalleryGrid() {
           className={`news-gallery-card${index === 0 ? " news-gallery-card-featured" : ""}`}
           key={image.src}
         >
-          <img src={image.src} alt={image.alt} loading="lazy" />
+          <NewsSlideshowImage images={newsImageSlides} initialSrc={image.src} />
           <span className="news-gallery-card-shade" aria-hidden="true" />
           <span className="news-gallery-card-copy">
             <span>{image.category}</span>
@@ -192,6 +232,7 @@ export default function NewsPage() {
         title="News & School Life"
         description="Stories, student life, and the practical learning that brings our school community together."
         breadcrumbLabel="News"
+        backgroundImages={heroSlideshowImages}
       />
 
       <div className="container news-dashboard-container">
