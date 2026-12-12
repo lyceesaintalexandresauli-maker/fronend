@@ -1,10 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import { contentAPI } from "../api/services";
 import { getContentSections } from "../utils/helpers";
 
@@ -131,22 +128,11 @@ export default function NitPage() {
 
   return (
     <main className="main">
-<<<<<<< HEAD
       <AcademicHero
         title={aboutSection.title?.replace("About ", "") || "Networking & Internet Technology"}
         description={aboutContent || "Learn network design, configuration, troubleshooting and secure connectivity."}
         backgroundImage={mediaUrl(getSection("hero_networking").image_path) || "/assets/img/photos/nit1.jpg"}
       />
-=======
-      <section className="hero-slider">
-        <div className="slide active" style={{ backgroundImage: `url(${mediaUrl(getSection("hero_networking").image_path) || "/assets/img/photos/nit1.jpg"})` }}>
-          <div className="slide-text">
-            <h1>{aboutSection.title?.replace("About ", "") || "Networking & Internet Technology"}</h1>
-            <p style={{ maxWidth: '900px', textAlign: 'center', lineHeight: '1.6', fontSize: 'clamp(1rem, 2vw, 1.3rem)', fontWeight: '400' }}>{aboutContent || "Learn network design, configuration, troubleshooting and secure connectivity."}</p>
-          </div>
-        </div>
-      </section>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section id="curriculum" className="curriculum container mt-5" data-aos="fade-up">
         <div className="d-flex justify-content-between align-items-center mb-4">

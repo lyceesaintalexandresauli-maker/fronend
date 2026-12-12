@@ -3,10 +3,7 @@ import { Link } from "react-router-dom";
 import { contentAPI } from "../api/services";
 import { getContentSections } from "../utils/helpers";
 import SafeImage from "../components/SafeImage";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 export default function AcademicPage() {
   const [content, setContent] = useState({});
@@ -96,10 +93,6 @@ export default function AcademicPage() {
   const heroSection = getSection('about_academic_programs');
   const heroTitle = heroSection.title || "School's Academic Programs";
   const heroDescription = cleanContent(heroSection.content) || 'Through a combination of theory, practice, and real-world applications, our academic programs empower students to become confident, skilled, and adaptable professionals ready to make an impact in their chosen fields.';
-<<<<<<< HEAD
-=======
-
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   // Program cards data
   const programs = [
     {
@@ -130,22 +123,7 @@ export default function AcademicPage() {
 
   return (
     <main className="main">
-<<<<<<< HEAD
       <AcademicHero title={heroTitle} description={heroDescription} breadcrumbLabel="Academic" />
-=======
-      <div className="page-title" data-aos="fade">
-        <div className="heading">
-          <div className="container">
-            <div className="row d-flex justify-content-center text-center">
-              <div className="col-lg-8">
-                <h1>{heroTitle}</h1>
-                <h4 className="mb-0">{heroDescription}</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section id="programs" className="departments container my-5">
         <div className="row g-4">

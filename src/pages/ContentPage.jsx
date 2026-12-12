@@ -2,10 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
 import { contentAPI } from "../api/services";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 export default function ContentPage() {
   const { page: pageSlug } = useParams();
@@ -93,43 +90,11 @@ export default function ContentPage() {
   return (
     <main className="main">
       {content?.hero && (
-<<<<<<< HEAD
         <AcademicHero
           title={content.hero.title}
           descriptionHtml={content.hero.subtitle || content.hero.content || ""}
           backgroundImage={mediaUrl(content.hero.image_path || content.hero.background_image) || "/assets/img/photos/csa1.jpg"}
         />
-=======
-        <section
-          className="page-title"
-          data-aos="fade"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url(${mediaUrl(
-              content.hero.image_path || content.hero.background_image
-            )})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="heading py-5">
-            <div className="container">
-              <div className="row d-flex justify-content-center text-center text-white">
-                <div className="col-lg-10">
-                  <h1 className="display-5 fw-bold mb-3" data-aos="fade-up">
-                    {content.hero.title}
-                  </h1>
-                  <div
-                    className="lead mb-0"
-                    data-aos="fade-up"
-                    data-aos-delay="200"
-                    dangerouslySetInnerHTML={{ __html: content.hero.subtitle || content.hero.content || "" }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       )}
 
       <div className="container py-5">

@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { documentsAPI } from "../api/services";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 const formatFileSize = (size) => {
   if (!Number.isFinite(Number(size)) || Number(size) <= 0) return "";
@@ -38,22 +35,7 @@ export default function DocumentsPage() {
 
   return (
     <main className="main">
-<<<<<<< HEAD
       <AcademicHero title="Documents" description="Download school documents and resources." />
-=======
-      <div className="page-title" data-aos="fade">
-        <div className="heading">
-          <div className="container">
-            <div className="row d-flex justify-content-center text-center">
-              <div className="col-lg-8">
-                <h1>Documents</h1>
-                <h4 className="mb-0">Download school documents and resources.</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section className="container my-5" aria-labelledby="documents-list-heading">
         <h2 id="documents-list-heading" className="visually-hidden">Available documents</h2>

@@ -7,17 +7,7 @@ function mapHref(href) {
 
 export default function NavTree({ items = [], onNavigate, depth = 0, includeMobileClose = false }) {
   const { pathname } = useLocation();
-<<<<<<< HEAD
   const safeItems = Array.isArray(items) ? items : [];
-=======
-  const safeItems = Array.isArray(items)
-    ? items.filter((item) => {
-        const href = String(item?.href || "").replace(/\/+$/, "").toLowerCase();
-        const label = String(item?.label || "").trim().toLowerCase();
-        return href !== "/gallery" && label !== "gallery";
-      })
-    : [];
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   if (depth > 6) return null;
 
   const toggleDropdown = (e, liElement) => {
@@ -58,7 +48,6 @@ export default function NavTree({ items = [], onNavigate, depth = 0, includeMobi
               if (el) {
                 const anchor = el.querySelector('a');
                 if (anchor) {
-<<<<<<< HEAD
                   anchor.onclick = (e) => {
                     const mobileNeedsExpansion =
                       item.href &&
@@ -66,9 +55,6 @@ export default function NavTree({ items = [], onNavigate, depth = 0, includeMobi
                       !el.classList.contains("open");
                     if (!item.href || mobileNeedsExpansion) toggleDropdown(e, el);
                   };
-=======
-                  anchor.onclick = (e) => toggleDropdown(e, el);
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
                 }
                 const dropdownUl = el.querySelector('ul');
                 if (dropdownUl) {

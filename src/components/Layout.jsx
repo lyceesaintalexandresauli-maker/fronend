@@ -18,7 +18,6 @@ const departmentPrograms = [
   },
 ];
 
-<<<<<<< HEAD
 const newsMenu = {
   id: "news-menu",
   label: "News",
@@ -56,8 +55,6 @@ const newsMenu = {
   ],
 };
 
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const departmentMenu = { id: "departments-menu", label: "Departments", href: null, children: departmentPrograms };
 const tradePaths = new Set(["/fad", "/acc", "/sod", "/csa", "/nit"]);
 
@@ -72,18 +69,13 @@ const fallbackNavigation = [
   },
   { id: 15, label: "Time Tables", href: "/timetables", children: [] },
   { id: 4, label: "Staff", href: "/trainers", children: [] },
-<<<<<<< HEAD
   newsMenu,
-=======
-  { id: 5, label: "Events", href: "/events", children: [] },
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   { id: 6, label: "Announcements", href: "/anouncement", children: [] },
   departmentMenu,
   { id: 14, label: "Contact", href: "/contact", children: [] },
 ];
 
 const withTradeLinks = (items) => {
-<<<<<<< HEAD
   let cleanNavigation = (Array.isArray(items) ? items : []).filter((item) =>
     !tradePaths.has(item?.href) &&
     !["departments", "trades", "documents", "meeting", "meetings"].includes(String(item?.label || "").trim().toLowerCase()) &&
@@ -103,13 +95,6 @@ const withTradeLinks = (items) => {
     );
     cleanNavigation.splice(announcementsIndex < 0 ? cleanNavigation.length : announcementsIndex, 0, newsMenu);
   }
-=======
-  const cleanNavigation = (Array.isArray(items) ? items : []).filter((item) =>
-    !tradePaths.has(item?.href) &&
-    !["departments", "trades", "document", "documents"].includes(item?.label?.trim().toLowerCase()) &&
-    item?.href?.replace(/\/+$/, "").toLowerCase() !== "/documents"
-  );
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   const contactIndex = cleanNavigation.findIndex((item) => item?.label?.trim().toLowerCase() === "contact");
   cleanNavigation.splice(contactIndex < 0 ? cleanNavigation.length : contactIndex, 0, departmentMenu);
   return cleanNavigation;

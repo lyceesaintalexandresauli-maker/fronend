@@ -2,10 +2,7 @@ import { useEffect, useState } from "react";
 import { contactAPI } from "../api/services";
 import Seo from "../components/Seo";
 import PageLoader from "../components/PageLoader";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 const formatWhatsAppNumber = (phone = "") => String(phone).replace(/[^\d]/g, "");
 
@@ -76,28 +73,10 @@ export default function ContactPage() {
         description="Contact Lycee Saint Alexandre Sauli de Muhura for admissions, programs, and school information."
         path="/contact"
       />
-<<<<<<< HEAD
       <AcademicHero
         title="Contact"
         description="We value communication and are always ready to assist students, parents, and visitors. Whether you have questions about our programs, admissions, events, or any other inquiries, our team is here to provide the information you need."
       />
-=======
-      {/* Page Title */}
-      <div className="page-title" data-aos="fade">
-        <div className="heading">
-          <div className="container">
-            <div className="row d-flex justify-content-center text-center">
-              <div className="col-lg-8">
-                <h1>Contact</h1>
-                <h4>We value communication and are always ready to assist students,
-                  parents, and visitors. Whether you have questions about our programs, admissions,
-                  events, or any other inquiries, our team is here to provide the information you need.</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <div className="container mb-4" data-aos="fade-up">
         <p className="text-center text-muted">

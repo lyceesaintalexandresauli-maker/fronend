@@ -2,10 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { galleryAPI } from "../api/services";
 import { mediaUrl } from "../api/client";
 import Seo from "../components/Seo";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 const ceremonyCaptions = [
   ["A ceremonial procession", "Participants in flowing pink and white wraps make their way together through the school grounds."],
@@ -78,21 +75,11 @@ export default function GalleryPage() {
   return (
     <main className="main ceremony-gallery">
       <Seo title="Gallery - Lycee Saint Alexandre Sauli de Muhura" description="Stories and photographs from school life, celebrations, and community events at Lycée Saint Alexandre Sauli de Muhura." path="/gallery" />
-<<<<<<< HEAD
       <AcademicHero
         title="Memories we share"
         eyebrow="OUR SCHOOL, IN MOMENTS"
         description="Celebrations, culture, and everyday moments from the Lycée Saint Alexandre Sauli community."
       />
-=======
-      <header className="gallery-intro">
-        <div className="container">
-          <span className="gallery-eyebrow"><i className="bi bi-camera me-2" />OUR SCHOOL, IN MOMENTS</span>
-          <h1>Memories we share</h1>
-          <p>Celebrations, culture, and everyday moments from the Lycée Saint Alexandre Sauli community.</p>
-        </div>
-      </header>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section className="gallery-feature container" aria-label="Featured photo slideshow">
         <div className="gallery-feature-heading"><div><span className="gallery-kicker">FEATURED STORY</span><h2>Saint Alexandre Sauli Day</h2><p>A celebration of community, culture, and school spirit.</p></div><span className="gallery-count">{photos.length ? `${String(activeIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}` : "PHOTO STORY"}</span></div>

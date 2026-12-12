@@ -8,10 +8,7 @@ import PageLoader from "./components/PageLoader";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ContentPage = lazy(() => import("./pages/ContentPage"));
 const EventsPage = lazy(() => import("./pages/EventsPage"));
-<<<<<<< HEAD
 const NewsPage = lazy(() => import("./pages/NewsPage"));
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const AnnouncementsPage = lazy(() => import("./pages/AnnouncementsPage"));
 const StaffPage = lazy(() => import("./pages/StaffPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -26,11 +23,7 @@ const TimetablesPage = lazy(() => import("./pages/TimetablesPage"));
 const GalleryPage = lazy(() => import("./pages/GalleryPage"));
 const StudentResultsPage = lazy(() => import("./pages/StudentResultsPage"));
 const DocumentsPage = lazy(() => import("./pages/DocumentsPage"));
-<<<<<<< HEAD
 const AdminWorkspace = lazy(() => import("./pages/AdminWorkspace"));
-=======
-const EventUploadPage = lazy(() => import("./pages/EventUploadPage"));
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 
 
@@ -43,10 +36,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="/index" element={<Navigate to="/" replace />} />
           <Route path="/events" element={<EventsPage />} />
-<<<<<<< HEAD
           <Route path="/news" element={<NewsPage />} />
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
           <Route path="/anouncement" element={<AnnouncementsPage />} />
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/trainers" element={<StaffPage />} />
@@ -54,12 +44,7 @@ export default function App() {
           <Route path="/login" element={<Navigate to="/results" replace />} />
           <Route path="/results" element={<StudentResultsPage />} />
           <Route element={<ProtectedRoute roles={["admin"]} />}>
-<<<<<<< HEAD
             <Route path="/admin/workspace" element={<AdminWorkspace />} />
-=======
-            <Route path="/admin/events/new" element={<EventUploadPage />} />
-            <Route path="/admin/events" element={<EventUploadPage />} />
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
           </Route>
 
         <Route path="/about" element={<AboutPage />} />

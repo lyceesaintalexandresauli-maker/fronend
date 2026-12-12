@@ -18,11 +18,7 @@ export const contentAPI = {
 
 // Events API
 export const eventsAPI = {
-<<<<<<< HEAD
   getAll: () => api.get('/events'),
-=======
-  getAll: () => api.get('/events', { params: { limit: 50 } }),
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   getById: (id) => api.get(`/events/${id}`),
   create: (data) => api.post('/events', data),
   update: (id, data) => api.put(`/events/${id}`, data),
@@ -91,15 +87,9 @@ export const navigationAPI = {
 
 // Site Settings API
 export const siteAPI = {
-<<<<<<< HEAD
   getAll: () => api.get('/site/settings'),
   getByKey: (key) => api.get(`/site/settings/${encodeURIComponent(key)}`),
   update: (key, value) => api.put(`/site/settings/${encodeURIComponent(key)}`, { value }),
-=======
-  getAll: () => api.get('/site'),
-  getByKey: (key) => api.get(`/site/${key}`),
-  update: (key, value) => api.put(`/site/${key}`, { value }),
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 };
 
 // Users API

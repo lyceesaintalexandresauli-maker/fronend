@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { resultsAPI } from "../api/services";
 import Seo from "../components/Seo";
-<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
-=======
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import { getLevelLabel, getProgramForLevel, STUDENT_LEVELS } from "../constants/studentLevels";
 import "./StudentResultsPage.css";
 
@@ -232,21 +229,11 @@ export default function StudentResultsPage() {
         path="/results"
         robots="noindex,nofollow"
       />
-<<<<<<< HEAD
       <AcademicHero
         title="Student Results"
         eyebrow="STUDENT RESULT SERVICE"
         description="Enter the student’s full name and program/level to view published examination results."
       />
-=======
-      <header className="student-results-hero">
-        <div className="container">
-          <span className="student-results-kicker"><i className="bi bi-mortarboard me-2" />STUDENT RESULT SERVICE</span>
-          <h1>Student Results</h1>
-          <p>Enter the student’s full name and program/level to view published examination results.</p>
-        </div>
-      </header>
->>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section className="container student-results-content">
         {results.length > 0 ? (
