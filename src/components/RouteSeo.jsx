@@ -24,11 +24,14 @@ const PAGE_META = {
     description:
       "Discover upcoming and recent school events, activities, and celebrations at Lycee Saint Alexandre Sauli de Muhura.",
   },
+<<<<<<< HEAD
   "/news": {
     title: "News & School Life",
     description:
       "Explore school events, student life, the gallery, and technical programs at Lycee Saint Alexandre Sauli de Muhura.",
   },
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   "/anouncement": {
     title: "Announcements",
     description:

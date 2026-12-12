@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { mediaUrl } from "../api/client";
 import { announcementsAPI } from "../api/services";
+<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".avif"];
 
@@ -38,10 +41,27 @@ export default function AnnouncementsPage() {
 
   return (
     <main className="main">
+<<<<<<< HEAD
       <AcademicHero
         title="Announcements"
         description="Important updates and notices from Lycee Saint Alexandre Sauli De Muhura."
       />
+=======
+      <div className="page-title" data-aos="fade">
+        <div className="heading">
+          <div className="container">
+            <div className="row d-flex justify-content-center text-center">
+              <div className="col-lg-8">
+                <h1>Announcements</h1>
+                <h4 className="mb-0">
+                  Important updates and notices from Lycee Saint Alexandre Sauli De Muhura.
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section className="container my-5">
         {error && (

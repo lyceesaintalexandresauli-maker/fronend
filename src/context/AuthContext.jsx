@@ -1,8 +1,19 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { api, getApiError } from "../api/client";
+<<<<<<< HEAD
 
 const AuthContext = createContext(null);
 const loadSupabase = () => import("../supabase");
+=======
+import {
+  getAuthEmailRedirectUrl,
+  getSupabaseBrowserClient,
+  getSupabaseConfigError,
+  isSupabaseConfigured,
+} from "../supabase";
+
+const AuthContext = createContext(null);
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 const safeGetStoredUser = () => {
   try {
@@ -23,6 +34,7 @@ const safeGetStoredToken = () => {
   }
 };
 
+<<<<<<< HEAD
 const hasPersistedSupabaseSession = () => {
   try {
     for (let i = 0; i < localStorage.length; i += 1) {
@@ -33,6 +45,8 @@ const hasPersistedSupabaseSession = () => {
   return false;
 };
 
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const purgeAuthStorage = () => {
   try {
     const keysToRemove = [];
@@ -120,6 +134,7 @@ export function AuthProvider({ children }) {
   };
 
   const hardResetAuthState = async () => {
+<<<<<<< HEAD
     const shouldSignOut = hasPersistedSupabaseSession() || Boolean(safeGetStoredToken());
     clearSession();
     purgeAuthStorage();
@@ -129,6 +144,14 @@ export function AuthProvider({ children }) {
     try {
       const { getSupabaseBrowserClient, isSupabaseConfigured } = await loadSupabase();
       if (!isSupabaseConfigured()) return;
+=======
+    clearSession();
+    purgeAuthStorage();
+
+    if (!isSupabaseConfigured()) return;
+
+    try {
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       const supabase = getSupabaseBrowserClient();
       await supabase.auth.signOut();
     } catch {}
@@ -149,7 +172,10 @@ export function AuthProvider({ children }) {
       return data;
     } catch (error) {
       if (isMissingStaffProfileError(error)) {
+<<<<<<< HEAD
         const { getSupabaseBrowserClient } = await loadSupabase();
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
         const supabase = getSupabaseBrowserClient();
         const {
           data: { user: sbUser },
@@ -192,14 +218,21 @@ export function AuthProvider({ children }) {
     let subscription;
 
     const bootstrap = async () => {
+<<<<<<< HEAD
       if (!safeGetStoredToken() && !hasPersistedSupabaseSession()) {
         clearSession();
         purgeAuthStorage();
+=======
+      const configError = getSupabaseConfigError();
+      if (configError) {
+        setAuthConfigError(configError);
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
         setIsReady(true);
         return;
       }
 
       try {
+<<<<<<< HEAD
         const { getSupabaseBrowserClient, getSupabaseConfigError } = await loadSupabase();
         const configError = getSupabaseConfigError();
         if (configError) {
@@ -207,6 +240,8 @@ export function AuthProvider({ children }) {
           return;
         }
 
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
         const supabase = getSupabaseBrowserClient();
 
         const {
@@ -266,6 +301,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const loginStep1 = async (email, password) => {
+<<<<<<< HEAD
     try {
       const { getSupabaseBrowserClient, getSupabaseConfigError, isSupabaseConfigured } = await loadSupabase();
       if (!isSupabaseConfigured()) {
@@ -275,6 +311,16 @@ export function AuthProvider({ children }) {
         };
       }
 
+=======
+    if (!isSupabaseConfigured()) {
+      return {
+        ok: false,
+        error: getSupabaseConfigError() || "Sign-in is temporarily unavailable.",
+      };
+    }
+
+    try {
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       const supabase = getSupabaseBrowserClient();
 
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -312,6 +358,7 @@ export function AuthProvider({ children }) {
   };
 
   const registerStudent = async ({ email, password, fullName }) => {
+<<<<<<< HEAD
     try {
       const {
         getAuthEmailRedirectUrl,
@@ -326,6 +373,16 @@ export function AuthProvider({ children }) {
         };
       }
 
+=======
+    if (!isSupabaseConfigured()) {
+      return {
+        ok: false,
+        error: getSupabaseConfigError() || "Sign-in is temporarily unavailable.",
+      };
+    }
+
+    try {
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       const supabase = getSupabaseBrowserClient();
       const emailRedirectTo = getAuthEmailRedirectUrl();
       const { data, error } = await supabase.auth.signUp({
@@ -363,6 +420,7 @@ export function AuthProvider({ children }) {
   };
 
   const registerParent = async ({ email, password, fullName }) => {
+<<<<<<< HEAD
     try {
       const { getSupabaseConfigError, isSupabaseConfigured } = await loadSupabase();
       if (!isSupabaseConfigured()) {
@@ -372,6 +430,16 @@ export function AuthProvider({ children }) {
         };
       }
 
+=======
+    if (!isSupabaseConfigured()) {
+      return {
+        ok: false,
+        error: getSupabaseConfigError() || "Sign-in is temporarily unavailable.",
+      };
+    }
+
+    try {
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       await api.post("/auth/parent/register", {
         email,
         password,

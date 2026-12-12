@@ -1,10 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { mediaUrl } from "../api/client";
+<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import { eventsAPI } from "../api/services";
 import Seo from "../components/Seo";
 import { fetchAllEventsFromSupabase } from "../api/supabaseEvents";
 import { isSupabaseConfigured } from "../supabase";
+<<<<<<< HEAD
+=======
+import SafeImage from "../components/SafeImage";
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import "./EventsPage.css";
 
 const toLocalDateValue = (date) => {
@@ -14,11 +21,39 @@ const toLocalDateValue = (date) => {
   return `${year}-${month}-${day}`;
 };
 
+<<<<<<< HEAD
+=======
+const getEventImageUrl = (event) => {
+  const image = event?.image_path || event?.image_url || event?.image || event?.cover_image || event?.image_data || event?.photo || event?.thumbnail_url || null;
+  return typeof image === "object" && image !== null ? image.url || image.path || null : image;
+};
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const getEventVideoUrl = (event) => {
   if (!event) return null;
   return event.video_url || event.video_path || event.video || event.media_url || null;
 };
 const getEventAudioUrl = (event) => event?.audio_url || event?.audio_path || event?.audio || null;
+<<<<<<< HEAD
+=======
+const LOCAL_ITORERO_VIDEO_URL = "/videos/itorero-icyeza-lycee-saint-alexandre-sauli.mp4";
+const LOCAL_ITORERO_EVENT = {
+  id: "local-itorero-video",
+  title: "this video was taken during the parent meeting with our staff and enjoyed with participating with our traditional dance!",
+  category: "School video",
+  description: "A video from Lycee Saint Alexandre Sauli de Muhura.",
+  video_url: LOCAL_ITORERO_VIDEO_URL,
+};
+const LOCAL_CULTURAL_EVENT = {
+  id: "local-cultural-performance",
+  title: "This image was taken during the school meeting on 08 /11/2026 the parent enjoyed with icyeza traditional dance to paticipate in front of our parent ",
+  category: "Cultural performance",
+  description: "Students share a traditional cultural dance at a school gathering.",
+  image_path: "/assets/img/events/itorero-cultural-performance.png",
+};
+const isItoreroEvent = (event) => String(event?.title || event?.name || "")
+  .toLocaleLowerCase()
+  .includes("itorero icyeza");
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 const normalizeEventType = (value) => String(value || "General").trim().replace(/\s+/g, " ");
 
@@ -171,8 +206,13 @@ function EventVideoPlayer({ event, className }) {
       className="event-card-video"
       controls
       playsInline
+<<<<<<< HEAD
       preload="metadata"
       poster={(event.image_data || event.image_path) ? ((event.image_data || event.image_path).startsWith("data:") ? (event.image_data || event.image_path) : mediaUrl(event.image_data || event.image_path)) : undefined}
+=======
+      preload={videoUrl === LOCAL_ITORERO_VIDEO_URL ? "none" : "metadata"}
+      poster={getEventImageUrl(event) ? mediaUrl(getEventImageUrl(event)) : undefined}
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       src={mediaUrl(videoUrl)}
     >
       Your browser does not support video playback.
@@ -181,7 +221,11 @@ function EventVideoPlayer({ event, className }) {
 }
 
 export default function EventsPage() {
+<<<<<<< HEAD
   const [events, setEvents] = useState([]);
+=======
+  const [events, setEvents] = useState([LOCAL_ITORERO_EVENT, LOCAL_CULTURAL_EVENT]);
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filterDate, setFilterDate] = useState("");
@@ -198,16 +242,51 @@ export default function EventsPage() {
     let loadingRequest = false;
     let hasLoaded = false;
     const loadEvents = async () => {
+<<<<<<< HEAD
       if (loadingRequest || document.visibilityState === "hidden") return;
+=======
+      if (loadingRequest) return;
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       loadingRequest = true;
       let nextEvents;
       try {
         if (!hasLoaded && alive) setLoading(true);
+<<<<<<< HEAD
         if (isSupabaseConfigured()) {
           nextEvents = await fetchAllEventsFromSupabase();
         } else {
           const res = await eventsAPI.getAll();
           nextEvents = res.data || [];
+=======
+        let supabaseEvents = [];
+        let backendEvents = [];
+        if (isSupabaseConfigured()) {
+          try {
+            supabaseEvents = await fetchAllEventsFromSupabase();
+          } catch (supabaseError) {
+            console.warn("Supabase event read failed; using the configured events API.", supabaseError);
+          }
+        }
+        try {
+          const res = await eventsAPI.getAll();
+          backendEvents = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        } catch (backendError) {
+          if (!supabaseEvents.length) throw backendError;
+          console.warn("Backend event read failed; showing Supabase events.", backendError);
+        }
+        if (isSupabaseConfigured()) {
+          const mergedByKey = new Map();
+          for (const event of supabaseEvents) {
+            mergedByKey.set(event.id != null ? `id:${event.id}` : `${event.title || event.name}:${event.date || event.created_at}`, event);
+          }
+          for (const event of backendEvents) {
+            const key = event.id != null ? `id:${event.id}` : `${event.title || event.name}:${event.date || event.created_at}`;
+            mergedByKey.set(key, { ...mergedByKey.get(key), ...event });
+          }
+          nextEvents = [...mergedByKey.values()];
+        } else {
+          nextEvents = backendEvents;
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
         }
       } catch (err) {
         console.error("Error loading events:", err);
@@ -218,11 +297,28 @@ export default function EventsPage() {
         loadingRequest = false;
       }
       if (alive && typeof nextEvents !== "undefined") {
+<<<<<<< HEAD
         // Browser-only events are additive: keep all existing API/Supabase records intact.
         let localEvents = [];
         try { localEvents = JSON.parse(window.localStorage.getItem("school_frontend_events_v1") || "[]"); } catch { localEvents = []; }
         const localIds = new Set(localEvents.map((event) => String(event.id)));
         setEvents([...localEvents, ...(nextEvents || []).filter((event) => !localIds.has(String(event.id)))]);
+=======
+        const normalizedEvents = Array.isArray(nextEvents) ? nextEvents.map((event) => ({
+          ...event,
+          title: event.title || event.name || "School event",
+          date: event.date || event.event_date || event.start_date || event.created_at,
+          category: event.category || event.event_type || event.type || "General",
+          image_path: getEventImageUrl(event),
+          video_url: getEventVideoUrl(event) || (isItoreroEvent(event) ? LOCAL_ITORERO_VIDEO_URL : null),
+          audio_url: getEventAudioUrl(event),
+        })) : [];
+        if (!normalizedEvents.some(isItoreroEvent)) normalizedEvents.push(LOCAL_ITORERO_EVENT);
+        if (!normalizedEvents.some((event) => event.id === LOCAL_CULTURAL_EVENT.id || event.title === LOCAL_CULTURAL_EVENT.title)) {
+          normalizedEvents.push(LOCAL_CULTURAL_EVENT);
+        }
+        setEvents(normalizedEvents);
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
         setError(null);
       }
     };
@@ -347,8 +443,13 @@ export default function EventsPage() {
             {(() => {
               const videoUrl = getEventVideoUrl(selectedEvent);
               if (videoUrl) return <EventVideoPlayer event={selectedEvent} className="events-detail-video-wrap" />;
+<<<<<<< HEAD
               if (selectedEvent.image_path) {
                 return <img src={mediaUrl(selectedEvent.image_path)} alt={selectedEvent.title} />;
+=======
+              if (getEventImageUrl(selectedEvent)) {
+                return <SafeImage key={getEventImageUrl(selectedEvent)} className="events-detail-photo" style={{ width: "100%", height: "100%", objectFit: "cover" }} src={getEventImageUrl(selectedEvent)} alt={selectedEvent.title} fallbackText="Event image unavailable" />;
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
               }
               return <div className="events-detail-image-empty"><i className="bi bi-calendar-event" /></div>;
             })()}
@@ -365,12 +466,23 @@ export default function EventsPage() {
           </div>
         </article>
       </div>}
+<<<<<<< HEAD
       <AcademicHero
         title="Events"
         eyebrow="Lycee Saint Alexandre Sauli de Muhura"
         description="Stay updated with the latest school activities, celebrations, and important events at Lycee Saint Alexandre Sauli De Muhura."
       />
       <section className="events-page container-fluid px-3 px-lg-4 pb-5" data-aos="fade-up">
+=======
+      <section className="events-page container-fluid px-3 px-lg-4 pb-5" data-aos="fade-up">
+        <div className="events-hero">
+          <div className="events-hero-copy">
+            <span className="events-kicker">Lycee Saint Alexandre Sauli de Muhura</span>
+            <h1>Events</h1>
+            <p>Stay updated with the latest school activities, celebrations, and important events at Lycee Saint Alexandre Sauli De Muhura.</p>
+          </div>
+        </div>
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
         <div className="events-filter-bar" aria-label="Filter events">
           <label className="events-filter-field active-filter"><span><i className="bi bi-calendar-event" /> Select date</span><input className="events-filter-display active-display" type="date" value={filterDate} onChange={(event) => { const value = event.target.value; setFilterDate(value); if (value) { const [year, month] = value.split("-").map(Number); setCalendarMonth(new Date(year, month - 1, 1)); } }} aria-label="Search events by date" /></label>
           <div className="events-filter-field active-filter"><span><i className="bi bi-funnel-fill" /> Event Type</span><EventTypeDropdown value={eventTypeFilter} options={eventTypes} onChange={setEventTypeFilter} /></div>
@@ -391,10 +503,17 @@ export default function EventsPage() {
                   <div className={`event-image-button${hasVideo ? " has-event-video" : ""}`} aria-label={event.title}>
                     {hasVideo
                       ? <EventVideoPlayer event={event} className="event-card-video-wrap" />
+<<<<<<< HEAD
                       : event.image_path
                         ? <img src={(event.image_data || event.image_path || "").startsWith("data:") ? (event.image_data || event.image_path) : mediaUrl(event.image_data || event.image_path)} alt={event.title} loading="lazy" decoding="async" />
                         : <span className="event-image-placeholder"><i className={`bi ${getEventAudioUrl(event) ? "bi-soundwave" : "bi-calendar-event"}`} /></span>}
                     <span className="event-date-badge"><b>{Number.isNaN(eventDate.getTime()) ? "-" : String(eventDate.getDate()).padStart(2, "0")}</b><small>{Number.isNaN(eventDate.getTime()) ? "Date" : eventDate.toLocaleDateString("en-US", { month: "short", year: "numeric" })}</small></span>
+=======
+                      : getEventImageUrl(event)
+                        ? <SafeImage key={getEventImageUrl(event)} className="event-card-photo" style={{ width: "100%", height: "100%", objectFit: "cover" }} src={getEventImageUrl(event)} alt={event.title} fallbackText="Event image unavailable" />
+                        : <span className="event-image-placeholder"><i className={`bi ${getEventAudioUrl(event) ? "bi-soundwave" : "bi-calendar-event"}`} /></span>}
+                    {(event.date || event.created_at) && <span className="event-date-badge"><b>{Number.isNaN(eventDate.getTime()) ? "-" : String(eventDate.getDate()).padStart(2, "0")}</b><small>{Number.isNaN(eventDate.getTime()) ? "Date" : eventDate.toLocaleDateString("en-US", { month: "short", year: "numeric" })}</small></span>}
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
                     <span className="event-category">{event.category || "General"}</span>
                   </div>
                   <div className="event-card-content">

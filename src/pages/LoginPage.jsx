@@ -1,6 +1,9 @@
 import { useState } from "react";
 import Seo from "../components/Seo";
+<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
 export default function LoginPage() {
   // Sample gallery data - replace with actual data from your backend
@@ -18,7 +21,22 @@ export default function LoginPage() {
         path="/login"
       />
 
+<<<<<<< HEAD
       <AcademicHero title="Gallery" description="Explore our collection of images and videos." />
+=======
+      <div className="page-title" data-aos="fade">
+        <div className="heading">
+          <div className="container">
+            <div className="row d-flex justify-content-center text-center">
+              <div className="col-lg-8">
+                <h1>Gallery</h1>
+                <p className="mb-0">Explore our collection of images and videos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <section className="gallery section py-5">
         <div className="container">

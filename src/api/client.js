@@ -1,6 +1,10 @@
 import axios from "axios";
 
 const LOCAL_API_BASE_URL = "http://localhost:5000";
+<<<<<<< HEAD
+=======
+const DEFAULT_REMOTE_API_BASE_URL = "https://muhura-backend.onrender.com";
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const LOCAL_API_ORIGINS = new Set(["http://localhost:5000", "http://127.0.0.1:5000"]);
 
 const trimTrailingSlash = (value = "") => String(value).replace(/\/+$/, "");
@@ -16,7 +20,11 @@ const resolveApiBaseUrl = () => {
   if (isLocalFrontend()) {
     return LOCAL_API_BASE_URL;
   }
+<<<<<<< HEAD
   return "";
+=======
+  return DEFAULT_REMOTE_API_BASE_URL;
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 };
 
 const resolveAssetsBaseUrl = (apiBaseUrl) => {
@@ -113,6 +121,14 @@ export const mediaUrl = (inputPath) => {
     return `${base}/${uploadPath.replace(/^\//, "")}`;
   }
 
+<<<<<<< HEAD
+=======
+  // Backend upload responses from older admin builds may omit the /uploads prefix.
+  if (/^(images|videos|audio|documents)\//i.test(uploadPath)) {
+    return `${base}/uploads/${uploadPath}`;
+  }
+
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   // Handle /assets paths - these may be served separately
   if (uploadPath.startsWith("/assets/")) return `${ASSETS_BASE_URL}${uploadPath}`;
   if (uploadPath.startsWith("assets/")) return `${ASSETS_BASE_URL}/${uploadPath}`;

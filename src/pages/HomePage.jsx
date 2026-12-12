@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
 import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI } from "../api/services";
 import Seo from "../components/Seo";
+<<<<<<< HEAD
 import HeroTypingText from "../components/HeroTypingText";
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import "./HomePage.css";
 
 const slides = [
@@ -16,6 +19,7 @@ const slides = [
   { src: "/assets/img/photos/csa3.jpg", alt: "Computer Systems and Architecture students learning about hardware in class" },
 ];
 
+<<<<<<< HEAD
 const galleryStrip = [
   { src: "/assets/img/photos/sod0.jpg", alt: "Students learning in a classroom" },
   { src: "/assets/img/photos/sod1.jpg", alt: "Students working at computers" },
@@ -25,6 +29,8 @@ const galleryStrip = [
   { src: "/assets/img/photos/sod10.jpg", alt: "Students receiving computer laboratory instruction" },
 ];
 
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const trades = [
   { code: "ACC", name: "Accounting and Business", description: "The Accounting Department equips students with practical and theoretical skills in financial management and business.", image: "/assets/img/acc1_resized.jpg", href: "/acc" },
   { code: "CSA", name: "Computer System and Architecture", description: "Learn how computer systems work, from hardware and software to servicing and support.", image: "/assets/img/photos/csa3.jpg", href: "/csa" },
@@ -47,6 +53,18 @@ const quickLinks = [
   ["bi-file-earmark-text", "Student Results", "Search and view published student examination results.", "/results", "View Results"],
 ];
 
+<<<<<<< HEAD
+=======
+const galleryImages = [
+  "/assets/img/photos/sod0.jpg",
+  "/assets/img/photos/sod2.jpg",
+  "/assets/img/photos/acc1_resized.jpg",
+  "/assets/img/photos/csa3.jpg",
+  "/assets/img/photos/fad4.jpg",
+  "/assets/img/photos/nit1.jpg",
+];
+
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 const getDate = (value) => value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase() : "SCHOOL";
 const getAnnouncementText = (value) => String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const isAnnouncementImage = (path = "") => /\.(jpe?g|png|gif|webp|bmp|svg|avif)(?:[?#].*)?$/i.test(path);
@@ -65,7 +83,11 @@ function HomeEventMedia({ event }) {
     return <div className="home-event-audio"><i className="bi bi-soundwave" /><audio controls preload="metadata" src={mediaUrl(audio)}>Your browser does not support audio playback.</audio></div>;
   }
   if (event.image_path) {
+<<<<<<< HEAD
     return <img src={(event.image_data || event.image_path || "").startsWith("data:") ? (event.image_data || event.image_path) : mediaUrl(event.image_data || event.image_path)} alt={event.title || "School event"} loading="lazy" />;
+=======
+    return <img src={mediaUrl(event.image_path)} alt="" loading="lazy" />;
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
   }
   return <span className="home-event-placeholder"><i className="bi bi-calendar-event" /></span>;
 }
@@ -86,7 +108,11 @@ export default function HomePage() {
     let active = true;
     let loadingAnnouncement = false;
     const loadLatestAnnouncement = async () => {
+<<<<<<< HEAD
       if (loadingAnnouncement || document.visibilityState === "hidden") return;
+=======
+      if (loadingAnnouncement) return;
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       loadingAnnouncement = true;
       try {
         const { data } = await announcementsAPI.getAll();
@@ -125,10 +151,14 @@ export default function HomePage() {
     ]).then(([eventRes, departmentRes, contentRes]) => {
       if (!active) return;
       const newestFirst = (items, dateKey = "created_at") => [...(items || [])].sort((a, b) => new Date(b[dateKey] || b.created_at || 0) - new Date(a[dateKey] || a.created_at || 0));
+<<<<<<< HEAD
       let localEvents = [];
       try { localEvents = JSON.parse(window.localStorage.getItem("school_frontend_events_v1") || "[]"); } catch { localEvents = []; }
       const mergedEvents = [...localEvents, ...(eventRes.data || []).filter((event) => !localEvents.some((local) => String(local.id) === String(event.id)))];
       setEvents(newestFirst(mergedEvents, "date").slice(0, 3));
+=======
+      setEvents(newestFirst(eventRes.data, "date").slice(0, 3));
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       setDepartments(departmentRes.data || []);
       setContent(contentRes.data || {});
     });
@@ -172,7 +202,13 @@ export default function HomePage() {
         <button className="home-hero-arrow home-hero-prev" type="button" aria-label="Previous slide" onClick={() => setSlide((slide - 1 + slides.length) % slides.length)}><i className="bi bi-chevron-left" /></button>
         <button className="home-hero-arrow home-hero-next" type="button" aria-label="Next slide" onClick={() => setSlide((slide + 1) % slides.length)}><i className="bi bi-chevron-right" /></button>
         <div className="home-wrap home-hero-copy">
+<<<<<<< HEAD
           <HeroTypingText text="Discipline · Excellence · Service" className="home-kicker" />
+=======
+          <p className="home-kicker" aria-label="Discipline, Excellence, Service">
+            <span>Discipline</span><i aria-hidden="true">·</i><span>Excellence</span><i aria-hidden="true">·</i><span>Service</span>
+          </p>
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
           <h1>Welcome to<br />Lycée St Alexandre Sauli<br />de Muhura</h1>
           <p>Quality education, moral formation, and practical training for future leaders.</p>
           <div className="home-hero-actions"><Link className="home-btn" to="/about">Explore Our School <i className="bi bi-arrow-right" /></Link><Link className="home-btn home-btn-outline" to="/academic">Learn More</Link></div>
@@ -190,6 +226,7 @@ export default function HomePage() {
         )}
       </section>
 
+<<<<<<< HEAD
       <section className="home-gallery-strip" aria-label="School gallery">
         {galleryStrip.map((photo) => (
           <Link className="home-gallery-strip-card" to="/gallery" key={photo.src}>
@@ -198,6 +235,8 @@ export default function HomePage() {
         ))}
       </section>
 
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       <section className="home-wrap home-shortcuts" aria-label="Quick links">
         {quickLinks.map(([icon, title, description, href, action]) => <Link className="home-shortcut-card" to={href} key={title}><span><i className={`bi ${icon}`} /></span><h2>{title}</h2><p>{description}</p><b>{action} <i className="bi bi-arrow-right" /></b></Link>)}
       </section>
@@ -218,6 +257,11 @@ export default function HomePage() {
         <div className="home-events"><div className="home-events-head"><div className="home-small-heading"><span>Recent Events</span><h2>Latest Events</h2></div><Link className="home-btn home-btn-small" to="/events">View All Events <i className="bi bi-arrow-right" /></Link></div><div className="home-event-list">{events.map((event) => <article className="home-event" key={event.id}><div className="home-event-media"><HomeEventMedia event={event} /></div><time>{getDate(event.date || event.created_at)}</time><div><h3>{event.title}</h3><p>{event.description}</p></div></article>)}{events.length === 0 && <div className="home-empty-state">School events and activities will appear here.</div>}</div></div>
       </section>
 
+<<<<<<< HEAD
+=======
+      <section className="home-gallery-strip"><div className="home-wrap"><div className="home-gallery-heading"><div className="home-small-heading"><span>Our Gallery</span><h2>Moments That Inspire</h2></div><Link to="/gallery">View All Photos <i className="bi bi-arrow-right" /></Link></div><div className="home-gallery-grid">{galleryImages.map((image) => <Link to="/gallery" key={image}><img src={image} alt="School life at Lycée Saint Alexandre Sauli" loading="lazy" /></Link>)}</div></div></section>
+
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       <section className="home-join"><div className="home-join-overlay" /><div className="home-wrap home-join-content"><span className="home-join-icon"><i className="bi bi-mortarboard" /></span><div><h2>Ready to Join Our School?</h2><p>Take the first step towards a brighter future. Apply now or contact us to learn more.</p></div><div className="home-join-actions"><Link className="home-btn home-btn-white" to="/contact">Apply for Admission <i className="bi bi-arrow-right" /></Link><Link className="home-btn home-btn-outline" to="/contact">Contact Us</Link></div></div></section>
     </main>
   );

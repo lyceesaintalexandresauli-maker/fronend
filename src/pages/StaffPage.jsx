@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import { mediaUrl } from "../api/client";
 import { staffAPI, departmentsAPI } from "../api/services";
+<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import "./StaffPage.css";
 
 const sortStaffByIdAsc = (members = []) =>
@@ -187,10 +190,25 @@ export default function StaffPage() {
         path="/trainers"
       />
 
+<<<<<<< HEAD
       <AcademicHero
         title="Staff"
         description="Meet our dedicated teachers, administrators, and support staff committed to student success."
       />
+=======
+      <div className="page-title" data-aos="fade">
+        <div className="heading">
+          <div className="container">
+            <div className="row d-flex justify-content-center text-center">
+              <div className="col-lg-8">
+                <h1>Staff</h1>
+                <p>Meet our dedicated teachers, administrators, and support staff committed to student success.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       <div className="container mb-4 ui-staff-filter-shell" data-aos="fade-up">
         <div className="ui-staff-filter-controls" aria-label="Filter staff">

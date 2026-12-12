@@ -11,6 +11,10 @@ export async function fetchAllEventsFromSupabase() {
     const { data, error } = await supabase
       .from("events")
       .select("*")
+<<<<<<< HEAD
+=======
+      .order("date", { ascending: false, nullsFirst: false })
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
       .range(offset, offset + PAGE_SIZE - 1);
 
     if (error) throw error;

@@ -1,7 +1,10 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
+<<<<<<< HEAD
 import AcademicHero from "../components/AcademicHero";
+=======
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 import { contentAPI } from "../api/services";
 import { getContentSections } from "../utils/helpers";
 
@@ -131,11 +134,22 @@ export default function CsaPage() {
 
   return (
     <main className="main">
+<<<<<<< HEAD
       <AcademicHero
         title={aboutSection.title?.replace("About ", "") || "Computer Systems & Architecture"}
         description={aboutContent || "Learn computer hardware, digital systems, and maintenance."}
         backgroundImage={mediaUrl(getSection("hero_csa").image_path) || "/assets/img/photos/csa1.jpg"}
       />
+=======
+      <section className="hero-slider">
+        <div className="slide active" style={{ backgroundImage: `url(${mediaUrl(getSection("hero_csa").image_path) || "/assets/img/photos/csa1.jpg"})` }}>
+          <div className="slide-text">
+            <h1>{aboutSection.title?.replace("About ", "") || "Computer Systems & Architecture"}</h1>
+            <p style={{ maxWidth: '900px', textAlign: 'center', lineHeight: '1.6', fontSize: 'clamp(1rem, 2vw, 1.3rem)', fontWeight: '400' }}>{aboutContent || "Learn computer hardware, digital systems, and maintenance."}</p>
+          </div>
+        </div>
+      </section>
+>>>>>>> aa65a39631ed4a150288ca7950e9eb4dc3fb8379
 
       {/* About Section */}
       <section className="py-12 md:py-16 bg-white" data-aos="fade-up">
