@@ -3,9 +3,9 @@ import { mediaUrl } from "../api/client";
 import AcademicHero from "../components/AcademicHero";
 import { eventsAPI } from "../api/services";
 import Seo from "../components/Seo";
-import { fetchAllEventsFromSupabase } from "../api/supabaseEvents";
-import { isSupabaseConfigured } from "../supabase";
 import "./EventsPage.css";
+
+const EVENTS_PAGE_SIZE = 50;
 
 const toLocalDateValue = (date) => {
   const year = date.getFullYear();
@@ -21,6 +21,38 @@ const getEventVideoUrl = (event) => {
 const getEventAudioUrl = (event) => event?.audio_url || event?.audio_path || event?.audio || null;
 
 const normalizeEventType = (value) => String(value || "General").trim().replace(/\s+/g, " ");
+
+const fetchAllBackendEvents = async () => {
+  const events = [];
+  const eventIds = new Set();
+  let offset = 0;
+
+  while (true) {
+    const { data } = await eventsAPI.getAll({ limit: EVENTS_PAGE_SIZE, offset });
+    if (!Array.isArray(data)) {
+      throw new Error("The events service returned an invalid response.");
+    }
+
+    const previousCount = events.length;
+    for (const event of data) {
+      if (!event || event.id === undefined || event.id === null) {
+        throw new Error("The events service returned a record without an ID.");
+      }
+
+      const eventId = String(event.id);
+      if (!eventIds.has(eventId)) {
+        eventIds.add(eventId);
+        events.push(event);
+      }
+    }
+
+    if (data.length < EVENTS_PAGE_SIZE) return events;
+    if (events.length === previousCount) {
+      throw new Error("The events service did not advance to the next page.");
+    }
+    offset += data.length;
+  }
+};
 
 function EventTypeDropdown({ value, options, onChange }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -203,15 +235,17 @@ export default function EventsPage() {
       let nextEvents;
       try {
         if (!hasLoaded && alive) setLoading(true);
-        if (isSupabaseConfigured()) {
-          nextEvents = await fetchAllEventsFromSupabase();
-        } else {
-          const res = await eventsAPI.getAll();
-          nextEvents = res.data || [];
-        }
+        nextEvents = await fetchAllBackendEvents();
       } catch (err) {
         console.error("Error loading events:", err);
-        if (!hasLoaded && alive) setError(err.response?.data?.error || "Failed to load events");
+        if (alive) {
+          setError(
+            err.response?.data?.error ||
+            (err.isAxiosError && !err.response
+              ? "Unable to connect to the events service. Please try again."
+              : err.message || "Failed to load events")
+          );
+        }
       } finally {
         if (!hasLoaded && alive) setLoading(false);
         hasLoaded = true;

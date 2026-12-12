@@ -94,16 +94,26 @@ export default function StaffPage() {
         setError(null);
 
         const [staffRes, deptsRes] = await Promise.all([
-          staffAPI.getAll().catch(() => ({ data: [] })),
-          departmentsAPI.getAll().catch(() => ({ data: [] })),
+          staffAPI.getAll(),
+          departmentsAPI.getAll(),
         ]);
+
+        if (!Array.isArray(staffRes.data) || !Array.isArray(deptsRes.data)) {
+          throw new Error("The staff service returned an invalid response.");
+        }
 
         const sortedStaff = sortStaffByIdAsc(staffRes.data || []);
         setStaff(sortedStaff);
         setDepartments(deptsRes.data || []);
         setFilteredStaff(sortedStaff);
-      } catch {
-        setError("We could not load staff information right now.");
+      } catch (requestError) {
+        console.error("Error loading staff information:", requestError);
+        setError(
+          requestError.response?.data?.error ||
+          (requestError.isAxiosError && !requestError.response
+            ? "Unable to connect to the staff service. Please try again."
+            : requestError.message || "We could not load staff information right now.")
+        );
       } finally {
         setLoading(false);
       }
@@ -375,7 +385,7 @@ export default function StaffPage() {
                 </article>
               </div>
             ))
-          ) : (
+          ) : !error ? (
             <div className="col-12">
               <div className="text-center py-5">
                 <div className="mb-4">
@@ -403,7 +413,7 @@ export default function StaffPage() {
                 </button>
               </div>
             </div>
-          )}
+          ) : null}
         </div>
       </section>
     </main>
