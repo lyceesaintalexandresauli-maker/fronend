@@ -43,7 +43,7 @@ export default function AcademicHero({
           />
         )}
         <div className="academic-hero-inner">
-          <HeroTypingText />
+          <HeroTypingText text={eyebrow || title} />
           <h1 id="academic-hero-title">
             <span className="academic-hero-lead">{titleLead}</span>
             {titleRest.length > 0 ? (
@@ -64,6 +64,17 @@ export default function AcademicHero({
             <span aria-current="page">{breadcrumbLabel || title}</span>
           </nav>
         </div>
+        <aside className="academic-hero-panel" aria-label="School learning highlights">
+          <div className="academic-hero-panel-heading">
+            <span className="academic-hero-panel-icon"><i className="bi bi-mortarboard-fill" aria-hidden="true" /></span>
+            <span><small>LYCÉE SAINT ALEXANDRE SAULI</small><strong>Learning in action</strong></span>
+            <i className="bi bi-three-dots" aria-hidden="true" />
+          </div>
+          <div className="academic-hero-panel-row"><span className="academic-hero-panel-dot" /><span>Technical skills</span><i className="bi bi-check2" aria-hidden="true" /></div>
+          <div className="academic-hero-panel-row"><span className="academic-hero-panel-dot" /><span>Creative thinking</span><i className="bi bi-check2" aria-hidden="true" /></div>
+          <div className="academic-hero-panel-row"><span className="academic-hero-panel-dot" /><span>Community spirit</span><i className="bi bi-check2" aria-hidden="true" /></div>
+          <div className="academic-hero-panel-footer"><i className="bi bi-stars" aria-hidden="true" /> Discipline <span>·</span> Excellence <span>·</span> Service</div>
+        </aside>
       </section>
     </div>
   );

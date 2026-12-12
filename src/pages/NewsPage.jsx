@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Seo from "../components/Seo";
 import AcademicHero from "../components/AcademicHero";
@@ -41,31 +41,31 @@ const galleryImages = [
   {
     title: "Learning together",
     category: "School life",
-    src: "/assets/img/news/news-01.png",
+    src: "/assets/img/news/news-01.jpg",
     alt: "Students reading together in their classroom",
   },
   {
     title: "Digital skills in action",
     category: "ICT",
-    src: "/assets/img/news/news-02.png",
+    src: "/assets/img/news/news-02.jpg",
     alt: "Students learning computer skills at their laptops",
   },
   {
     title: "Focused on learning",
     category: "Classroom",
-    src: "/assets/img/news/news-03.png",
+    src: "/assets/img/news/news-03.jpg",
     alt: "Students focused on their lessons in class",
   },
   {
     title: "Designing with skill",
     category: "Fashion Design",
-    src: "/assets/img/news/news-04.png",
+    src: "/assets/img/news/news-04.jpg",
     alt: "Fashion Design students practicing at sewing machines",
   },
   {
     title: "Building technology together",
     category: "Computer Systems",
-    src: "/assets/img/news/news-05.png",
+    src: "/assets/img/news/news-05.jpg",
     alt: "Students collaborating around a computer system",
   },
 ];
@@ -165,20 +165,39 @@ function NewsSlideshowImage({ images, initialSrc, loading = "lazy" }) {
     return initialIndex === -1 ? 0 : initialIndex;
   });
   const currentImage = images[slideIndex];
+  const [isVisible, setIsVisible] = useState(false);
+  const imageRef = useRef(null);
 
   useEffect(() => {
-    if (images.length < 2) return undefined;
+    const image = imageRef.current;
+    if (!image || !("IntersectionObserver" in window)) {
+      setIsVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    }, { rootMargin: "200px" });
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, [currentImage.src]);
+
+  useEffect(() => {
+    if (images.length < 2 || !isVisible) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const intervalId = window.setInterval(() => {
-      setSlideIndex((index) => (index + 1) % images.length);
+      if (document.visibilityState === "visible") {
+        setSlideIndex((index) => (index + 1) % images.length);
+      }
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, [images]);
+  }, [images.length, isVisible]);
 
   return (
     <img
+      ref={imageRef}
       key={currentImage.src}
       src={currentImage.src}
       alt={currentImage.alt}

@@ -18,7 +18,7 @@
     --glass-strong: rgba(255, 255, 255, 0.26);
     --glass-border: rgba(255, 255, 255, 0.38);
     --glass-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
-    --site-bg: linear-gradient(135deg, #fffaf5 0%, #edf6ff 42%, #eefcf5 100%);
+    --site-bg: #FFFFFF;
   }
 
   .text-brand-muted {
@@ -1055,7 +1055,7 @@
   /* ---- Ambient backdrop the glass panels blur against ----- */
   body.index-page,
   .app-shell {
-    background-color: #eef1f6;
+    background-color: #FFFFFF;
   }
 
   .app-shell::before {
@@ -1064,11 +1064,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(42rem 32rem at 12% 8%, color-mix(in srgb, var(--brand-accent) 34%, transparent), transparent 62%),
-      radial-gradient(38rem 30rem at 88% 18%, rgba(56, 108, 189, 0.32), transparent 60%),
-      radial-gradient(46rem 34rem at 50% 108%, rgba(20, 83, 45, 0.24), transparent 62%),
-      linear-gradient(160deg, #f6f2ec 0%, #e8edf5 52%, #f2ece3 100%);
+    background: #FFFFFF;
     background-attachment: fixed;
   }
 
@@ -1483,7 +1479,7 @@
 
 body.index-page,
 .app-shell {
-  background-color: transparent;
+  background-color: #FFFFFF;
 }
 
 .app-shell main:not(.home-page),

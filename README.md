@@ -6,6 +6,7 @@ Responsive React frontend connected to `school-backend`.
 
 1. Copy env values:
    - copy `.env.example` to `.env`
+   - keep `VITE_API_BASE_URL` at `http://localhost:5000` for local development; set it to `https://muhura-backend.onrender.com` when building for the deployed site
    - set `VITE_SUPABASE_URL` to the Supabase project URL (for example, `https://<project-ref>.supabase.co`; do not include `/rest/v1`)
    - set either `VITE_SUPABASE_ANON_KEY` or `VITE_SUPABASE_PUBLISHABLE_KEY`
 2. Install deps:
@@ -15,9 +16,10 @@ Responsive React frontend connected to `school-backend`.
 
 ## API Integration
 
-- Base URL: `VITE_API_BASE_URL`
+- Base URL: `VITE_API_BASE_URL` (the backend origin; requests are sent under `/api`)
 - Assets URL: `VITE_ASSETS_BASE_URL`
 - Old site assets are copied to `public/assets` and loaded with the same paths (`/assets/...`).
+- Public backend health check: `/api/health`
 
 The app uses:
 

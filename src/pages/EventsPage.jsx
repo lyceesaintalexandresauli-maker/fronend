@@ -198,7 +198,7 @@ export default function EventsPage() {
     let loadingRequest = false;
     let hasLoaded = false;
     const loadEvents = async () => {
-      if (loadingRequest) return;
+      if (loadingRequest || document.visibilityState === "hidden") return;
       loadingRequest = true;
       let nextEvents;
       try {

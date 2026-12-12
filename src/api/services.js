@@ -87,9 +87,9 @@ export const navigationAPI = {
 
 // Site Settings API
 export const siteAPI = {
-  getAll: () => api.get('/site'),
-  getByKey: (key) => api.get(`/site/${key}`),
-  update: (key, value) => api.put(`/site/${key}`, { value }),
+  getAll: () => api.get('/site/settings'),
+  getByKey: (key) => api.get(`/site/settings/${encodeURIComponent(key)}`),
+  update: (key, value) => api.put(`/site/settings/${encodeURIComponent(key)}`, { value }),
 };
 
 // Users API
@@ -126,23 +126,17 @@ export const uploadsAPI = {
   uploadImage: (file) => {
     const formData = new FormData();
     formData.append('file', file);
-    return api.post('/uploads/image', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    });
+    return api.post('/uploads', formData);
   },
   uploadVideo: (file) => {
     const formData = new FormData();
     formData.append('file', file);
-    return api.post('/uploads/video', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    });
+    return api.post('/uploads', formData);
   },
   uploadDocument: (file) => {
     const formData = new FormData();
     formData.append('file', file);
-    return api.post('/uploads/document', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    });
+    return api.post('/uploads', formData);
   },
 };
 

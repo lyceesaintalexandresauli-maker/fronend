@@ -16,6 +16,15 @@ const slides = [
   { src: "/assets/img/photos/csa3.jpg", alt: "Computer Systems and Architecture students learning about hardware in class" },
 ];
 
+const galleryStrip = [
+  { src: "/assets/img/photos/sod0.jpg", alt: "Students learning in a classroom" },
+  { src: "/assets/img/photos/sod1.jpg", alt: "Students working at computers" },
+  { src: "/assets/img/photos/sod2.jpg", alt: "Computer class activity" },
+  { src: "/assets/img/photos/sod3.jpg", alt: "Students in a practical computer lesson" },
+  { src: "/assets/img/photos/sod4.jpg", alt: "Students collaborating at computers" },
+  { src: "/assets/img/photos/sod10.jpg", alt: "Students receiving computer laboratory instruction" },
+];
+
 const trades = [
   { code: "ACC", name: "Accounting and Business", description: "The Accounting Department equips students with practical and theoretical skills in financial management and business.", image: "/assets/img/acc1_resized.jpg", href: "/acc" },
   { code: "CSA", name: "Computer System and Architecture", description: "Learn how computer systems work, from hardware and software to servicing and support.", image: "/assets/img/photos/csa3.jpg", href: "/csa" },
@@ -36,15 +45,6 @@ const quickLinks = [
   ["bi-calendar-event", "News & Events", "Stay informed about school activities.", "/events", "View News"],
   ["bi-people-fill", "Our Teachers", "Meet our dedicated teachers.", "/trainers", "Meet Our Staff"],
   ["bi-file-earmark-text", "Student Results", "Search and view published student examination results.", "/results", "View Results"],
-];
-
-const galleryImages = [
-  "/assets/img/photos/sod0.jpg",
-  "/assets/img/photos/sod2.jpg",
-  "/assets/img/photos/acc1_resized.jpg",
-  "/assets/img/photos/csa3.jpg",
-  "/assets/img/photos/fad4.jpg",
-  "/assets/img/photos/nit1.jpg",
 ];
 
 const getDate = (value) => value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase() : "SCHOOL";
@@ -86,7 +86,7 @@ export default function HomePage() {
     let active = true;
     let loadingAnnouncement = false;
     const loadLatestAnnouncement = async () => {
-      if (loadingAnnouncement) return;
+      if (loadingAnnouncement || document.visibilityState === "hidden") return;
       loadingAnnouncement = true;
       try {
         const { data } = await announcementsAPI.getAll();
@@ -172,10 +172,7 @@ export default function HomePage() {
         <button className="home-hero-arrow home-hero-prev" type="button" aria-label="Previous slide" onClick={() => setSlide((slide - 1 + slides.length) % slides.length)}><i className="bi bi-chevron-left" /></button>
         <button className="home-hero-arrow home-hero-next" type="button" aria-label="Next slide" onClick={() => setSlide((slide + 1) % slides.length)}><i className="bi bi-chevron-right" /></button>
         <div className="home-wrap home-hero-copy">
-          <p className="home-kicker" aria-label="Discipline, Excellence, Service">
-            <span>Discipline</span><i aria-hidden="true">·</i><span>Excellence</span><i aria-hidden="true">·</i><span>Service</span>
-          </p>
-          <HeroTypingText />
+          <HeroTypingText text="Discipline · Excellence · Service" className="home-kicker" />
           <h1>Welcome to<br />Lycée St Alexandre Sauli<br />de Muhura</h1>
           <p>Quality education, moral formation, and practical training for future leaders.</p>
           <div className="home-hero-actions"><Link className="home-btn" to="/about">Explore Our School <i className="bi bi-arrow-right" /></Link><Link className="home-btn home-btn-outline" to="/academic">Learn More</Link></div>
@@ -191,6 +188,14 @@ export default function HomePage() {
             </span>
           </Link>
         )}
+      </section>
+
+      <section className="home-gallery-strip" aria-label="School gallery">
+        {galleryStrip.map((photo) => (
+          <Link className="home-gallery-strip-card" to="/gallery" key={photo.src}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </Link>
+        ))}
       </section>
 
       <section className="home-wrap home-shortcuts" aria-label="Quick links">
@@ -212,8 +217,6 @@ export default function HomePage() {
       <section className="home-wrap home-community">
         <div className="home-events"><div className="home-events-head"><div className="home-small-heading"><span>Recent Events</span><h2>Latest Events</h2></div><Link className="home-btn home-btn-small" to="/events">View All Events <i className="bi bi-arrow-right" /></Link></div><div className="home-event-list">{events.map((event) => <article className="home-event" key={event.id}><div className="home-event-media"><HomeEventMedia event={event} /></div><time>{getDate(event.date || event.created_at)}</time><div><h3>{event.title}</h3><p>{event.description}</p></div></article>)}{events.length === 0 && <div className="home-empty-state">School events and activities will appear here.</div>}</div></div>
       </section>
-
-      <section className="home-gallery-strip"><div className="home-wrap"><div className="home-gallery-heading"><div className="home-small-heading"><span>Our Gallery</span><h2>Moments That Inspire</h2></div><Link to="/gallery">View All Photos <i className="bi bi-arrow-right" /></Link></div><div className="home-gallery-grid">{galleryImages.map((image) => <Link to="/gallery" key={image}><img src={image} alt="School life at Lycée Saint Alexandre Sauli" loading="lazy" /></Link>)}</div></div></section>
 
       <section className="home-join"><div className="home-join-overlay" /><div className="home-wrap home-join-content"><span className="home-join-icon"><i className="bi bi-mortarboard" /></span><div><h2>Ready to Join Our School?</h2><p>Take the first step towards a brighter future. Apply now or contact us to learn more.</p></div><div className="home-join-actions"><Link className="home-btn home-btn-white" to="/contact">Apply for Admission <i className="bi bi-arrow-right" /></Link><Link className="home-btn home-btn-outline" to="/contact">Contact Us</Link></div></div></section>
     </main>
