@@ -33,6 +33,7 @@ export default function App() {
     <Suspense fallback={<PageLoader />}>
       <RouteSeo />
       <Routes>
+        <Route path="/aip-liaison-book" element={<AipLiaisonRedirect />} />
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="/index" element={<Navigate to="/" replace />} />
@@ -42,7 +43,6 @@ export default function App() {
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/trainers" element={<StaffPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/aip-liaison-book" element={<AipLiaisonRedirect />} />
           <Route path="/login" element={<Navigate to="/results" replace />} />
           <Route path="/results" element={<StudentResultsPage />} />
           <Route element={<ProtectedRoute roles={["admin"]} />}>

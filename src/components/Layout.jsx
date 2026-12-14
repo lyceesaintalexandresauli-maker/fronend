@@ -59,7 +59,7 @@ const departmentMenu = { id: "departments-menu", label: "Departments", href: nul
 const aipLiaisonMenu = {
   id: "aip-liaison",
   label: "AIP Liaison",
-  href: "/aip-liaison-book/",
+  href: "/aip-liaison-book",
   children: [],
 };
 const tradePaths = new Set(["/fad", "/acc", "/sod", "/csa", "/nit"]);
@@ -359,7 +359,7 @@ export default function Layout() {
           <div className="footer-section">
             <h4 style={{ fontFamily: "var(--font-display)", color: "#fff" }}>Quick Links</h4>
             <div className="footer-quick-links">
-              <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Student Results</Link><a href="/aip-liaison-book/" target="_blank" rel="noopener noreferrer">AIP Liaison</a><Link to="/contact">Contact</Link>
+              <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Student Results</Link><a href="/aip-liaison-book" target="_blank" rel="noopener noreferrer">AIP Liaison</a><Link to="/contact">Contact</Link>
             </div>
           </div>
 
