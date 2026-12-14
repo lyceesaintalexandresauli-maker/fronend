@@ -12,7 +12,11 @@ export default function AcademicHero({
   backgroundImage = "/assets/img/photos/csa1.jpg",
   backgroundImages,
 }) {
-  const [titleLead, ...titleRest] = String(title || "").trim().split(/\s+/);
+  const heroTitle = String(title || "Lycée Saint Alexandre Sauli").trim();
+  const heroDescription = String(description || "").trim() ||
+    "Discover learning, practical skills, and opportunities to grow in our school community.";
+  const richDescription = typeof descriptionHtml === "string" ? descriptionHtml.trim() : "";
+  const [titleLead, ...titleRest] = heroTitle.split(/\s+/);
   const [backgroundImageIndex, setBackgroundImageIndex] = useState(0);
   const slideshowImages = backgroundImages?.length ? backgroundImages : null;
 
@@ -43,25 +47,22 @@ export default function AcademicHero({
           />
         )}
         <div className="academic-hero-inner">
-          <HeroTypingText text={eyebrow || title} />
+          <HeroTypingText text={eyebrow || heroTitle} />
           <h1 id="academic-hero-title">
             <span className="academic-hero-lead">{titleLead}</span>
             {titleRest.length > 0 ? (
               <> <span className="academic-hero-highlight">{titleRest.join(" ")}</span></>
             ) : null}
           </h1>
-          {descriptionHtml !== undefined ? (
-            <div className="academic-hero-description" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+          {richDescription ? (
+            <div className="academic-hero-description" dangerouslySetInnerHTML={{ __html: richDescription }} />
           ) : (
-            <p className="academic-hero-description">
-              {eyebrow && <><span>{eyebrow}</span><br /></>}
-              {description}
-            </p>
+            <p className="academic-hero-description">{heroDescription}</p>
           )}
           <nav className="academic-hero-breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{breadcrumbLabel || title}</span>
+            <span aria-current="page">{breadcrumbLabel || heroTitle}</span>
           </nav>
         </div>
         <aside className="academic-hero-panel" aria-label="School learning highlights">

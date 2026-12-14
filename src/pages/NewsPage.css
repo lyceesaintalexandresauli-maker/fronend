@@ -453,8 +453,8 @@
   }
 
   .news-dashboard .page-title .academic-hero {
-    min-height: 290px;
-    padding: 22px 16px;
+    min-height: 261px;
+    padding: 18px 16px;
   }
 
   .news-section-navigation > .menu-links {
@@ -514,17 +514,26 @@
 
 @media (max-width: 420px) {
   .news-dashboard .page-title .academic-hero {
-    min-height: 260px;
-    padding: 18px 12px;
+    min-height: 234px;
+    padding: 15px 12px;
+  }
+
+  .news-dashboard .academic-hero-inner {
+    padding: 8px 12px;
   }
 
   .news-dashboard .academic-hero-inner h1 {
-    font-size: clamp(2rem, 9vw, 2.6rem);
+    font-size: clamp(1.75rem, 7vw, 2.1rem);
+  }
+
+  .news-dashboard .academic-hero-description {
+    font-size: .82rem;
+    line-height: 1.35;
   }
 
   .news-dashboard .academic-hero-breadcrumb {
-    margin-top: 16px;
-    font-size: .88rem;
+    margin-top: 9px;
+    font-size: .8rem;
   }
 
   .news-gallery-grid {

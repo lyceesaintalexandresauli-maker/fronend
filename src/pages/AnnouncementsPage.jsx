@@ -60,6 +60,8 @@ export default function AnnouncementsPage() {
                       src={mediaUrl(announcement.image_path)}
                       className="card-img-top"
                       alt={announcement.title}
+                      loading="lazy"
+                      decoding="async"
                       style={{ height: "220px", objectFit: "cover" }}
                     />
                   )}

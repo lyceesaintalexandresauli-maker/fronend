@@ -65,7 +65,7 @@ function HomeEventMedia({ event }) {
     return <div className="home-event-audio"><i className="bi bi-soundwave" /><audio controls preload="metadata" src={mediaUrl(audio)}>Your browser does not support audio playback.</audio></div>;
   }
   if (event.image_path) {
-    return <img src={(event.image_data || event.image_path || "").startsWith("data:") ? (event.image_data || event.image_path) : mediaUrl(event.image_data || event.image_path)} alt={event.title || "School event"} loading="lazy" />;
+    return <img src={(event.image_data || event.image_path || "").startsWith("data:") ? (event.image_data || event.image_path) : mediaUrl(event.image_data || event.image_path)} alt={event.title || "School event"} loading="lazy" decoding="async" />;
   }
   return <span className="home-event-placeholder"><i className="bi bi-calendar-event" /></span>;
 }
@@ -179,7 +179,7 @@ export default function HomePage() {
         </div>
         {latestAnnouncement && (
           <Link className="home-hero-announcement" to="/announcements" aria-label={`Latest announcement: ${latestAnnouncement.title}. Read announcement.`}>
-            {announcementImage && <img src={mediaUrl(latestAnnouncement.image_path)} alt="" loading="lazy" />}
+            {announcementImage && <img src={mediaUrl(latestAnnouncement.image_path)} alt="" loading="lazy" decoding="async" />}
             <span className="home-hero-announcement-content">
               <span className="home-hero-announcement-meta"><i className="bi bi-megaphone-fill" /> Latest announcement <time dateTime={announcementDate || undefined}>{getDate(announcementDate)}</time></span>
               <strong>{latestAnnouncement.title}</strong>
@@ -193,7 +193,7 @@ export default function HomePage() {
       <section className="home-gallery-strip" aria-label="School gallery">
         {galleryStrip.map((photo) => (
           <Link className="home-gallery-strip-card" to="/gallery" key={photo.src}>
-            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
           </Link>
         ))}
       </section>
@@ -204,14 +204,14 @@ export default function HomePage() {
 
       <section className="home-wrap home-intro">
         <div className="home-intro-copy"><span className="home-rule" /><h2>Who We Are</h2><p>{aboutText}</p><Link className="home-btn" to="/about">About Our School <i className="bi bi-arrow-right" /></Link></div>
-        <figure className="home-founder"><img src="/assets/img/saul2.jpg" alt="Painting of St. Alessandro Sauli" loading="lazy" /><figcaption><strong>St. Alessandro Sauli</strong><small>Barnabite</small><Link className="home-btn" to="/about#saint-alexandre-sauli">Learn about Saint Alexandre Sauli <i className="bi bi-arrow-right" /></Link></figcaption></figure>
+        <figure className="home-founder"><img src="/assets/img/saul2.jpg" alt="Painting of St. Alessandro Sauli" loading="lazy" decoding="async" /><figcaption><strong>St. Alessandro Sauli</strong><small>Barnabite</small><Link className="home-btn" to="/about#saint-alexandre-sauli">Learn about Saint Alexandre Sauli <i className="bi bi-arrow-right" /></Link></figcaption></figure>
       </section>
 
       <section className="home-values"><div className="home-wrap home-value-grid">{values.map(([icon, title, description]) => <article className="home-value-card" key={title}><span className="home-value-icon"><i className={`bi ${icon}`} /></span><h3>{title}</h3><p>{description}</p><Link to="/about" aria-label={`Learn about ${title}`}><i className="bi bi-arrow-right" /></Link></article>)}</div></section>
 
       <section className="home-wrap home-programs">
         <div className="home-heading"><span>Our Dedicated Team <i /></span><h2>Programs</h2><strong>Our Technical Courses</strong></div>
-        <div className="home-program-grid">{programCards.map((program) => <article className="home-program-card" key={program.code}><Link to={program.href} className="home-program-photo"><img src={program.image} alt={program.name} loading="lazy" /><span>{program.code}</span></Link><div className="home-program-copy"><h3>{program.name}</h3><p>{program.description}</p><Link to={program.href}>Read More <i className="bi bi-arrow-right" /></Link></div></article>)}</div>
+        <div className="home-program-grid">{programCards.map((program) => <article className="home-program-card" key={program.code}><Link to={program.href} className="home-program-photo"><img src={program.image} alt={program.name} loading="lazy" decoding="async" /><span>{program.code}</span></Link><div className="home-program-copy"><h3>{program.name}</h3><p>{program.description}</p><Link to={program.href}>Read More <i className="bi bi-arrow-right" /></Link></div></article>)}</div>
       </section>
 
       <section className="home-wrap home-community">
