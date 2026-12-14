@@ -17,19 +17,6 @@ export default function AipLiaisonPage() {
       />
 
       <section className="container py-4" aria-label="AIP Liaison Book">
-        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-          <p className="mb-0 text-muted">
-            The liaison book is provided by Rwanda TVET Board.
-          </p>
-          <a
-            href={LIAISON_APP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-outline-primary"
-          >
-            Open in a new tab
-          </a>
-        </div>
         <iframe
           src={LIAISON_APP_URL}
           title="AIP Liaison Book"
