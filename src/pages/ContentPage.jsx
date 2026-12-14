@@ -117,6 +117,8 @@ export default function ContentPage() {
                     alt={sectionData.title || sectionKey}
                     className="img-fluid rounded shadow-sm w-100"
                     style={{ maxHeight: "460px", objectFit: "cover" }}
+                    loading="lazy"
+                    decoding="async"
                     onError={(e) => {
                       e.target.style.display = "none";
                     }}

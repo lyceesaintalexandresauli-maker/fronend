@@ -301,15 +301,8 @@ export default function Layout() {
           <nav id="navmenu" className={`navmenu d-flex align-items-center ${menuOpen ? "nav-open" : ""}`}>
             <NavTree items={boot.navigation} onNavigate={() => setMenuOpen(false)} includeMobileClose />
             <Link
-              className="ms-3 d-none d-xl-inline-block rounded-pill px-3 py-2 fw-bold text-decoration-none flex-shrink-0"
+              className="header-results-link ms-3 d-none d-xl-inline-block px-3 py-2 fw-bold text-decoration-none flex-shrink-0"
               to="/results"
-              style={{
-                color: "#1f2937",
-                background: "rgba(255,255,255,0.96)",
-                border: "1px solid rgba(255,255,255,0.38)",
-                fontSize: "0.9rem",
-                boxShadow: "0 2px 8px rgba(15, 23, 42, 0.08)",
-              }}
             >
               Student Results
             </Link>
@@ -335,7 +328,7 @@ export default function Layout() {
       }}>
         <div className="footer-content">
           <div className="footer-section footer-school-brand">
-            <img src="/assets/img/logo1.jpg" alt="Lycée Saint Alexandre Sauli crest" />
+            <img src="/assets/img/logo1.jpg" alt="Lycée Saint Alexandre Sauli crest" loading="lazy" decoding="async" />
             <div><strong>LYCÉE SAINT ALEXANDRE SAULI<br />DE MUHURA<br />PÈRES BARNABITES</strong><p>Quality education, moral formation, and practical training for future leaders.</p></div>
           </div>
 

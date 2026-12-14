@@ -202,6 +202,7 @@ function NewsSlideshowImage({ images, initialSrc, loading = "lazy" }) {
       src={currentImage.src}
       alt={currentImage.alt}
       loading={loading}
+      decoding="async"
     />
   );
 }
