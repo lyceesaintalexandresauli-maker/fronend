@@ -24,7 +24,6 @@ const GalleryPage = lazy(() => import("./pages/GalleryPage"));
 const StudentResultsPage = lazy(() => import("./pages/StudentResultsPage"));
 const DocumentsPage = lazy(() => import("./pages/DocumentsPage"));
 const AdminWorkspace = lazy(() => import("./pages/AdminWorkspace"));
-const AipLiaisonPage = lazy(() => import("./pages/AipLiaisonPage"));
 
 
 
@@ -42,7 +41,6 @@ export default function App() {
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/trainers" element={<StaffPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/aip-liaison-book" element={<AipLiaisonPage />} />
           <Route path="/login" element={<Navigate to="/results" replace />} />
           <Route path="/results" element={<StudentResultsPage />} />
           <Route element={<ProtectedRoute roles={["admin"]} />}>

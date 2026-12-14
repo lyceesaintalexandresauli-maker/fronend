@@ -8,6 +8,10 @@ function mapHref(href) {
 const isExternalHref = (href) =>
   /^https?:\/\//i.test(String(href || ""));
 
+const isStandaloneHref = (href) =>
+  isExternalHref(href) ||
+  String(href || "").replace(/\/+$/, "") === "/aip-liaison-book";
+
 export default function NavTree({ items = [], onNavigate, depth = 0, includeMobileClose = false }) {
   const { pathname } = useLocation();
   const safeItems = Array.isArray(items) ? items : [];
@@ -42,7 +46,7 @@ export default function NavTree({ items = [], onNavigate, depth = 0, includeMobi
         const label = String(item.label || "").trim().toLowerCase();
         const isDepartmentItem = depth === 0 && ["departments", "trades"].includes(label);
         const isContactItem = depth === 0 && label === "contact";
-        const isExternal = isExternalHref(target);
+        const isStandalone = isStandaloneHref(target);
         const key = item.id ?? `${item.label ?? "item"}-${depth}-${target}`;
         return (
           <li
@@ -72,7 +76,7 @@ export default function NavTree({ items = [], onNavigate, depth = 0, includeMobi
             } : undefined}
           >
             {item.href ? (
-              isExternal ? (
+              isStandalone ? (
                 <a
                   href={target}
                   target="_blank"
