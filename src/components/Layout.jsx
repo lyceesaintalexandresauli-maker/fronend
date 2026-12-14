@@ -68,12 +68,11 @@ const fallbackNavigation = [
   { id: 1, label: "Home", href: "/", children: [] },
   { id: 2, label: "About", href: "/about", children: [] },
   {
-    id: 3,
+    id:     3,
     label: "Academic",
     href: "/academic",
     children: [],
   },
-  { id: 15, label: "Time Tables", href: "/timetables", children: [] },
   { id: 4, label: "Staff", href: "/trainers", children: [] },
   newsMenu,
   { id: 6, label: "Announcements", href: "/anouncement", children: [] },
@@ -82,8 +81,33 @@ const fallbackNavigation = [
   { id: 14, label: "Contact", href: "/contact", children: [] },
 ];
 
+const isTimetablesNavigationItem = (item) => {
+  const normalizedLabel = String(item?.label || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  const normalizedHref = String(item?.href || "")
+    .trim()
+    .toLowerCase()
+    .split(/[?#]/, 1)[0]
+    .replace(/\/+$/, "");
+
+  return normalizedLabel === "timetable" ||
+    normalizedLabel === "timetables" ||
+    normalizedHref === "/timetables";
+};
+
+const removeTimetablesNavigation = (items) =>
+  (Array.isArray(items) ? items : [])
+    .filter((item) => !isTimetablesNavigationItem(item))
+    .map((item) =>
+      Array.isArray(item?.children)
+        ? { ...item, children: removeTimetablesNavigation(item.children) }
+        : item
+    );
+
 const withTradeLinks = (items) => {
-  let cleanNavigation = (Array.isArray(items) ? items : []).filter((item) =>
+  let cleanNavigation = removeTimetablesNavigation(items).filter((item) =>
     !tradePaths.has(item?.href) &&
     !["departments", "trades", "documents", "meeting", "meetings"].includes(String(item?.label || "").trim().toLowerCase()) &&
     !["/documents", "/downloads", "/meeting", "/meetings"].includes(String(item?.href || "").trim().toLowerCase())
