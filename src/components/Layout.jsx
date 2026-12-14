@@ -56,6 +56,12 @@ const newsMenu = {
 };
 
 const departmentMenu = { id: "departments-menu", label: "Departments", href: null, children: departmentPrograms };
+const aipLiaisonMenu = {
+  id: "aip-liaison",
+  label: "AIP Liaison",
+  href: "/aip-liaison-book",
+  children: [],
+};
 const tradePaths = new Set(["/fad", "/acc", "/sod", "/csa", "/nit"]);
 
 const fallbackNavigation = [
@@ -72,6 +78,7 @@ const fallbackNavigation = [
   newsMenu,
   { id: 6, label: "Announcements", href: "/anouncement", children: [] },
   departmentMenu,
+  aipLiaisonMenu,
   { id: 14, label: "Contact", href: "/contact", children: [] },
 ];
 
@@ -97,6 +104,15 @@ const withTradeLinks = (items) => {
   }
   const contactIndex = cleanNavigation.findIndex((item) => item?.label?.trim().toLowerCase() === "contact");
   cleanNavigation.splice(contactIndex < 0 ? cleanNavigation.length : contactIndex, 0, departmentMenu);
+  const liaisonIndex = cleanNavigation.findIndex((item) =>
+    String(item?.label || "").trim().toLowerCase() === "aip liaison" ||
+    String(item?.href || "").includes("tvet-liaison-client")
+  );
+  if (liaisonIndex >= 0) {
+    cleanNavigation[liaisonIndex] = aipLiaisonMenu;
+  } else {
+    cleanNavigation.splice(contactIndex < 0 ? cleanNavigation.length : contactIndex, 0, aipLiaisonMenu);
+  }
   return cleanNavigation;
 };
 
@@ -326,7 +342,7 @@ export default function Layout() {
           <div className="footer-section">
             <h4 style={{ fontFamily: "var(--font-display)", color: "#fff" }}>Quick Links</h4>
             <div className="footer-quick-links">
-              <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Student Results</Link><Link to="/contact">Contact</Link>
+              <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Student Results</Link><Link to="/aip-liaison-book">AIP Liaison</Link><Link to="/contact">Contact</Link>
             </div>
           </div>
 
