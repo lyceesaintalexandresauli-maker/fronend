@@ -42,3 +42,7 @@ The app uses:
 The former `/login` student-portal path redirects to `/results`. Student results are only returned after a parent signs in and an admin publishes them.
 
 For production, configure the same Vite Supabase URL and publishable/anon key in the frontend host before building. Parent account creation also requires the backend's `SUPABASE_SERVICE_ROLE_KEY` and database connection variables; never use or expose the service-role key in the frontend.
+
+## Local-only school videos
+
+The homepage presentation and history videos are streamed from the matching MP4 files in `C:\Users\Student\Downloads` by the Vite development server. They are not copied into the frontend or included in production builds; use hosted video URLs when publishing the site.
