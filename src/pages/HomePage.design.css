@@ -1764,18 +1764,42 @@ body:has(.homepage-shell) { margin: 0; }
 .sauli-home .sauli-home-data-message { margin: 0; padding: 12px; color: var(--sauli-muted); font-size: .8rem; }
 .sauli-home-christmas {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  align-items: stretch;
+  gap: clamp(16px, 3vw, 30px);
   margin-bottom: 18px;
-  padding: 14px;
+  padding: clamp(16px, 2.4vw, 28px);
   border: 1px solid #ece9e5;
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 4px 15px rgba(20, 39, 67, .06);
 }
-.sauli-home-christmas > img { display: block; width: 228px; max-width: 100%; height: auto; flex: none; border-radius: 7px; }
-.sauli-home-christmas h2 { margin: 4px 0; color: var(--sauli-navy); font-size: clamp(1.1rem, 2vw, 1.45rem); }
-.sauli-home-christmas p { margin: 0; color: var(--sauli-muted); font-size: .8rem; }
+.sauli-home-christmas__art {
+  position: relative;
+  display: grid;
+  flex: 0 0 220px;
+  min-height: 210px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff7f0;
+}
+.sauli-home-christmas__noel { display: block; width: 100%; height: 100%; max-height: 250px; object-fit: contain; }
+.sauli-home-christmas__cap {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: clamp(34px, 4vw, 52px);
+  height: auto;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+.sauli-home-christmas__copy { min-width: 0; flex: 1 1 auto; }
+.sauli-home-christmas__copy h2 { margin: 5px 0 8px; color: var(--sauli-navy); font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
+.sauli-home-christmas__copy > p { margin: 0 0 9px; color: var(--sauli-muted); font-size: .86rem; line-height: 1.65; }
+.sauli-home-christmas__date { color: var(--sauli-orange) !important; font-weight: 800; }
+.sauli-home-christmas__greeting { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--sauli-orange); border-radius: 0 8px 8px 0; background: #fff7f0; }
+.sauli-home-christmas__greeting strong { display: block; margin-bottom: 4px; color: var(--sauli-navy); font-size: .95rem; }
+.sauli-home-christmas__greeting p { margin: 0; color: var(--sauli-muted); font-size: .82rem; line-height: 1.6; }
 @media (max-width: 900px) {
   .sauli-home-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sauli-home-staff__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1785,4 +1809,6 @@ body:has(.homepage-shell) { margin: 0; }
   .sauli-home-gallery__photo { height: 125px; }
   .sauli-home-staff__grid { grid-template-columns: 1fr; }
   .sauli-home-christmas { flex-direction: column; align-items: center; text-align: center; }
+  .sauli-home-christmas__art { width: min(100%, 240px); min-height: 180px; flex-basis: auto; }
+  .sauli-home-christmas__greeting { text-align: left; }
 }

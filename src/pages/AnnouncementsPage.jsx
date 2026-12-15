@@ -34,8 +34,6 @@ export default function AnnouncementsPage() {
 
   const limited = useMemo(() => announcements.slice(0, 12), [announcements]);
 
-  if (loading) return <div id="preloader"></div>;
-
   return (
     <main className="main">
       <AcademicHero
@@ -44,6 +42,65 @@ export default function AnnouncementsPage() {
       />
 
       <section className="container my-5">
+        <article className="card border-0 shadow-sm mb-4 overflow-hidden" aria-labelledby="term-end-announcement-title">
+          <div className="row g-0">
+            <div
+              className="col-md-4 position-relative d-flex align-items-center justify-content-center p-3"
+              style={{ minHeight: "220px", background: "#fff7f0" }}
+            >
+              <img
+                src="/assets/img/photos/noel.webp"
+                className="img-fluid"
+                alt="Santa Claus bringing Christmas gifts"
+                loading="lazy"
+                decoding="async"
+                style={{ maxHeight: "250px", objectFit: "contain" }}
+              />
+              <img
+                src="/assets/img/school-santa-cap.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                style={{
+                  position: "absolute",
+                  top: "12px",
+                  right: "16px",
+                  width: "52px",
+                  height: "auto",
+                  transform: "rotate(12deg)",
+                  pointerEvents: "none",
+                }}
+              />
+            </div>
+            <div className="col-md-8">
+              <div className="card-body p-4">
+                <span className="badge text-bg-warning mb-2">Notice for parents and guardians</span>
+                <h2 className="h4 card-title" id="term-end-announcement-title">
+                  End of term: 18/12/2026
+                </h2>
+                <p className="text-muted small mb-3">
+                  The school term concludes on <time dateTime="2026-12-18">Friday, 18 December 2026</time>.
+                </p>
+                <p className="card-text">
+                  Dear parents and guardians, thank you for your trust, encouragement, and partnership throughout
+                  this term. Your continued support plays an important part in each learner's progress and wellbeing.
+                </p>
+                <p className="card-text">
+                  As the term comes to a close, we wish every learner and family a restful holiday. For information
+                  about end-of-term reports or next-term arrangements, please contact the school office for official
+                  details.
+                </p>
+                <p className="card-text mb-0">
+                  <strong>Merry Christmas and a Happy New Year!</strong> May the season bring peace, joy, gratitude,
+                  and hope to your homes. We wish our learners, families, staff, and friends a happy holiday season.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {loading && <p className="text-muted" role="status">Loading other announcements…</p>}
         {error && (
           <div className="alert alert-danger" role="alert">
             {error}
@@ -51,7 +108,7 @@ export default function AnnouncementsPage() {
         )}
 
         <div className="row g-4">
-          {limited.length > 0 ? (
+          {loading ? null : limited.length > 0 ? (
             limited.map((announcement, index) => (
               <div className="col-md-6 col-lg-4" key={announcement.id} data-aos="fade-up" data-aos-delay={index * 100}>
                 <div className="card h-100 shadow-sm">

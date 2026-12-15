@@ -478,12 +478,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sauli-home-christmas sauli-container" aria-label="Christmas greetings">
-        <img src="/assets/img/photos/christmas-greeting.jpg" alt="Merry Christmas" loading="lazy" decoding="async" />
-        <div>
-          <span className="sauli-label">Seasonal greetings</span>
-          <h2>Merry Christmas from our school community</h2>
-          <p>Wishing our students, families, and friends peace and joy this season.</p>
+      <section
+        className="sauli-home-christmas sauli-home-term-notice sauli-container"
+        aria-labelledby="sauli-home-term-notice-title"
+      >
+        <div className="sauli-home-christmas__art">
+          <img
+            className="sauli-home-christmas__noel"
+            src="/assets/img/photos/noel.webp"
+            alt="Santa Claus bringing Christmas gifts"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            className="sauli-home-christmas__cap"
+            src="/assets/img/school-santa-cap.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="sauli-home-christmas__copy">
+          <span className="sauli-label">Notice for parents and guardians</span>
+          <h2 id="sauli-home-term-notice-title">End of term: 18/12/2026</h2>
+          <p className="sauli-home-christmas__date">
+            The school term concludes on Friday, 18 December 2026.
+          </p>
+          <p>
+            Dear parents and guardians, thank you for your trust, encouragement, and partnership throughout this term.
+            Your continued support plays an important part in each learner's progress and wellbeing.
+          </p>
+          <p>
+            As the term comes to a close, we wish every learner and family a restful holiday. For information about
+            end-of-term reports or next-term arrangements, please contact the school office for official details.
+          </p>
+          <div className="sauli-home-christmas__greeting">
+            <strong>Merry Christmas and a blessed New Year!</strong>
+            <p>
+              May this Christmas bring peace, joy, gratitude, and hope to your homes. We wish our learners,
+              families, staff, and friends a happy holiday season and look forward to seeing you again.
+            </p>
+          </div>
         </div>
       </section>
 
