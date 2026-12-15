@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { mediaUrl } from "../api/client";
 import AcademicHero from "../components/AcademicHero";
 import { eventsAPI } from "../api/services";
+import { getVideoEmbedUrl } from "../utils/helpers";
 import Seo from "../components/Seo";
 import "./EventsPage.css";
 
@@ -156,35 +157,11 @@ function EventTypeDropdown({ value, options, onChange }) {
   );
 }
 
-const getYoutubeEmbedUrl = (value) => {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    if (url.hostname.includes("youtu.be")) {
-      const videoId = url.pathname.replace("/", "");
-      return `https://www.youtube.com/embed/${videoId}`;
-    }
-    if (url.hostname.includes("youtube.com")) {
-      const videoId = url.searchParams.get("v");
-      if (videoId) return `https://www.youtube.com/embed/${videoId}`;
-      const shortCode = url.pathname.match(/\/shorts\/(.+)/)?.[1];
-      if (shortCode) return `https://www.youtube.com/embed/${shortCode}`;
-    }
-    if (url.hostname.includes("vimeo.com")) {
-      const match = url.pathname.match(/\/(\d+)/);
-      if (match) return `https://player.vimeo.com/video/${match[1]}`;
-    }
-  } catch {
-    return null;
-  }
-  return null;
-};
-
 function EventVideoPlayer({ event, className }) {
   const videoUrl = getEventVideoUrl(event);
   if (!videoUrl) return null;
 
-  const embedUrl = getYoutubeEmbedUrl(videoUrl);
+  const embedUrl = getVideoEmbedUrl(videoUrl, { origin: window.location.origin });
   if (embedUrl) {
     return (
       <div className={className}>
@@ -193,6 +170,7 @@ function EventVideoPlayer({ event, className }) {
           title={`${event.title} video`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
+          referrerPolicy="origin"
         />
       </div>
     );
