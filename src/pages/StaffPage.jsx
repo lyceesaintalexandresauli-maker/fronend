@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import { mediaUrl } from "../api/client";
@@ -81,67 +81,48 @@ const findStaffDepartment = (member, departments) =>
 export default function StaffPage() {
   const [staff, setStaff] = useState([]);
   const [departments, setDepartments] = useState([]);
+  const [filteredStaff, setFilteredStaff] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [departmentError, setDepartmentError] = useState(false);
   const [filterDepartment, setFilterDepartment] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    let active = true;
-    const loadStaff = async () => {
+    const loadData = async () => {
       try {
         setLoading(true);
         setError(null);
-        const { data } = await staffAPI.getAll();
-        if (!Array.isArray(data)) {
+
+        const [staffRes, deptsRes] = await Promise.all([
+          staffAPI.getAll(),
+          departmentsAPI.getAll(),
+        ]);
+
+        if (!Array.isArray(staffRes.data) || !Array.isArray(deptsRes.data)) {
           throw new Error("The staff service returned an invalid response.");
         }
 
-        if (active) {
-          const sortedStaff = sortStaffByIdAsc(data);
-          setStaff(sortedStaff);
-        }
+        const sortedStaff = sortStaffByIdAsc(staffRes.data || []);
+        setStaff(sortedStaff);
+        setDepartments(deptsRes.data || []);
+        setFilteredStaff(sortedStaff);
       } catch (requestError) {
         console.error("Error loading staff information:", requestError);
-        if (active) {
-          setError(
-            requestError.response?.data?.error ||
-            (requestError.isAxiosError && !requestError.response
-              ? "Unable to connect to the staff service. Please try again."
-              : requestError.message || "We could not load staff information right now.")
-          );
-        }
+        setError(
+          requestError.response?.data?.error ||
+          (requestError.isAxiosError && !requestError.response
+            ? "Unable to connect to the staff service. Please try again."
+            : requestError.message || "We could not load staff information right now.")
+        );
       } finally {
-        if (active) setLoading(false);
+        setLoading(false);
       }
     };
 
-    const loadDepartments = async () => {
-      try {
-        const { data } = await departmentsAPI.getAll();
-        if (!Array.isArray(data)) {
-          throw new Error("The departments service returned an invalid response.");
-        }
-        if (active) {
-          setDepartments(data);
-          setDepartmentError(false);
-        }
-      } catch (requestError) {
-        console.error("Error loading staff department filters:", requestError);
-        if (active) {
-          setDepartments([]);
-          setDepartmentError(true);
-        }
-      }
-    };
-
-    loadStaff();
-    loadDepartments();
-    return () => { active = false; };
+    loadData();
   }, []);
 
-  const filteredStaff = useMemo(() => {
+  useEffect(() => {
     let filtered = [...staff];
 
     if (filterDepartment !== "all") {
@@ -163,7 +144,7 @@ export default function StaffPage() {
       );
     }
 
-    return sortStaffByIdAsc(filtered);
+    setFilteredStaff(sortStaffByIdAsc(filtered));
   }, [departments, filterDepartment, searchTerm, staff]);
 
   const handleStaffSearch = (value) => {
@@ -311,14 +292,6 @@ export default function StaffPage() {
             <i className="bi bi-exclamation-triangle-fill me-2 mt-1"></i>
             <div className="flex-grow-1">
               <p className="mb-0">{error}</p>
-            </div>
-          </div>
-        )}
-        {departmentError && (
-          <div className="alert alert-warning d-flex align-items-start" role="status">
-            <i className="bi bi-exclamation-triangle-fill me-2 mt-1"></i>
-            <div className="flex-grow-1">
-              <p className="mb-0">Department filters are temporarily unavailable; all staff profiles are still shown.</p>
             </div>
           </div>
         )}

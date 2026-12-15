@@ -1868,3 +1868,28 @@ body.index-page,
     background: #fff !important;
   }
 }
+
+#root .app-shell #header .logo .school-logo-stack {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+#root .app-shell #header .logo .school-logo-cap {
+  position: absolute !important;
+  z-index: 2;
+  top: -17% !important;
+  left: 56% !important;
+  width: clamp(26px, 3.2vw, 42px) !important;
+  height: auto !important;
+  flex: none !important;
+  transform: translateX(-50%);
+  object-fit: contain !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
