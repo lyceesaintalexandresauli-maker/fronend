@@ -25,14 +25,22 @@ const trades = [
   { code: "NIT", icon: "bi-wifi", name: "Networking and Internet Technology", description: "Develop practical skills in networks, connectivity, and internet technology.", href: "/nit" },
 ];
 
-const localVideos = import.meta.env.DEV
-  ? {
-      presentation: `/@fs/C:/Users/Student/Downloads/${encodeURIComponent("SCHOOL PRESENTATION.mp4")}`,
-      history: `/@fs/C:/Users/Student/Downloads/${encodeURIComponent("Lycée Saint Alexandre Sauli de Muhura p4.mp4")}`,
-    }
-  : {};
+const videos = {
+  presentation: { id: "KLHB4piLkFM", start: 3 },
+  history: { id: "HAD2wAsw_I8", start: 69 },
+};
 
 const getDate = (value) => value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase() : "SCHOOL";
+const getYouTubeEmbedUrl = ({ id, start }) => `https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1&rel=0`;
+const getYouTubeThumbnailUrl = ({ id }) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+const getCalendarParts = (value) => {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return { day: "--", month: "TBA" };
+  return {
+    day: date.toLocaleDateString("en-GB", { day: "2-digit" }),
+    month: date.toLocaleDateString("en-GB", { month: "short" }).toUpperCase(),
+  };
+};
 const getAnnouncementText = (value) => String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const isAnnouncementImage = (path = "") => /\.(jpe?g|png|gif|webp|bmp|svg|avif)(?:[?#].*)?$/i.test(path);
 const getEventVideo = (event) => event.video_url || event.video_path || event.video || event.media_url
@@ -146,7 +154,20 @@ export default function HomePage() {
     || latestAnnouncement?.published_at
     || latestAnnouncement?.updated_at
     || latestAnnouncement?.date;
-  const programCards = trades.map((trade) => {
+  const programCards = [
+    ...trades.filter((trade) => ["SOD", "NIT"].includes(trade.code)).map((trade) => ({
+      ...trade,
+      image: trade.code === "SOD" ? "/assets/img/photos/sod0.jpg" : "/assets/img/photos/nit1.jpg",
+    })),
+    {
+      code: "GEN",
+      icon: "bi-mortarboard",
+      name: "General Education",
+      description: "Build a strong foundation through a broad, balanced secondary education.",
+      href: "/academic",
+      image: "/assets/img/photos/acc2.jpg",
+    },
+  ].map((trade) => {
     const department = departments.find((item) => `${item.code || ""} ${item.name || ""}`.toLowerCase().includes(trade.code.toLowerCase()));
     return {
       ...trade,
@@ -174,6 +195,16 @@ export default function HomePage() {
       event,
     })),
   ].slice(0, 3);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const upcomingEvents = events
+    .filter((event) => {
+      const value = event.date || event.start_date;
+      const timestamp = value ? new Date(value).getTime() : NaN;
+      return Number.isFinite(timestamp) && timestamp >= today.getTime();
+    })
+    .sort((a, b) => new Date(a.date || a.start_date) - new Date(b.date || b.start_date))
+    .slice(0, 2);
   const aboutText = about?.content?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
     || "Lycée St Alexandre Sauli de Muhura is a Catholic secondary school run by the Barnabite Fathers, committed to providing holistic education, moral values, and practical skills to help students build a better future.";
 
@@ -184,6 +215,7 @@ export default function HomePage() {
       <section className="sauli-hero" aria-label="Welcome to Lycée Saint Alexandre Sauli de Muhura">
         <img className="sauli-hero__image" src={slides[slide].src} alt={slides[slide].alt} fetchPriority={slide === 0 ? "high" : "auto"} decoding="async" />
         <div className="sauli-hero__shade" />
+        <img className="sauli-hero__saint" src="/assets/img/sauli1.jfif" alt="" aria-hidden="true" />
         <div className="sauli-container sauli-hero__content">
           <HeroTypingText text="Discipline · Travail · Réussite" className="sauli-eyebrow" />
           <h1>Building Skills.<br /><span>Shaping Futures.</span></h1>
@@ -191,9 +223,15 @@ export default function HomePage() {
           <div className="sauli-hero__actions">
             <Link className="sauli-button" to="/about">Explore Our School <i className="bi bi-arrow-right" /></Link>
             <Link className="sauli-button sauli-button--outline" to="/academic">Admissions <i className="bi bi-arrow-right" /></Link>
-            {localVideos.presentation && <button className="sauli-button sauli-button--ghost" type="button" onClick={() => setActiveVideo("presentation")}><i className="bi bi-play-circle" /> Watch Presentation</button>}
+            <button className="sauli-button sauli-button--ghost" type="button" onClick={() => setActiveVideo("presentation")}><i className="bi bi-play-circle" /> Watch Presentation</button>
           </div>
         </div>
+        <button className="sauli-slide-arrow sauli-slide-arrow--previous" type="button" aria-label="Previous slide" onClick={() => setSlide((current) => (current + slides.length - 1) % slides.length)}>
+          <span aria-hidden="true" />
+        </button>
+        <button className="sauli-slide-arrow sauli-slide-arrow--next" type="button" aria-label="Next slide" onClick={() => setSlide((current) => (current + 1) % slides.length)}>
+          <span aria-hidden="true" />
+        </button>
         <div className="sauli-hero__dots" aria-label="Hero slides">
           {slides.map((item, index) => (
             <button key={item.src} type="button" className={index === slide ? "is-active" : ""} aria-label={`Show slide ${index + 1}`} aria-pressed={index === slide} onClick={() => setSlide(index)} />
@@ -203,18 +241,18 @@ export default function HomePage() {
 
       <section className="sauli-highlights" aria-label="What makes our school special">
         <div className="sauli-container sauli-highlights__grid">
-          <article><i className="bi bi-people-fill" /><div><strong>Student focused</strong><span>Learning with purpose</span></div></article>
-          <article><i className="bi bi-mortarboard-fill" /><div><strong>Practical learning</strong><span>Skills for the future</span></div></article>
-          <article><i className="bi bi-award-fill" /><div><strong>Strong values</strong><span>Discipline and service</span></div></article>
-          <article><i className="bi bi-cross" /><div><strong>Catholic identity</strong><span>Faith and formation</span></div></article>
+          <article><i className="bi bi-people-fill" /><div><strong>Students</strong><span>Learning with purpose</span></div></article>
+          <article><i className="bi bi-person-workspace" /><div><strong>Qualified Teachers</strong><span>Guidance that inspires</span></div></article>
+          <article><i className="bi bi-trophy-fill" /><div><strong>Academic Programs</strong><span>Skills for the future</span></div></article>
+          <article><i className="bi bi-bank" /><div><strong>Catholic Identity</strong><span>Faith and formation</span></div></article>
         </div>
       </section>
 
       <section className="sauli-container sauli-feature-row">
         <article className="sauli-story-card">
-          <button className="sauli-story-card__poster" type="button" onClick={() => setActiveVideo("history")} disabled={!localVideos.history} aria-label="Watch the school history video">
-            <img src="/assets/img/photos/sod1.jpg" alt="Students learning together at Lycée Saint Alexandre Sauli" loading="lazy" decoding="async" />
-            {localVideos.history ? <span className="sauli-story-card__play"><i className="bi bi-play-fill" /></span> : <span className="sauli-story-card__play sauli-story-card__play--disabled"><i className="bi bi-play-fill" /></span>}
+          <button className="sauli-story-card__poster" type="button" onClick={() => setActiveVideo("history")} aria-label="Watch the school history video">
+            <img className="sauli-story-card__thumbnail" src={getYouTubeThumbnailUrl(videos.history)} alt="" loading="lazy" decoding="async" />
+            <span className="sauli-story-card__play"><i className="bi bi-play-fill" /></span>
             <span className="sauli-story-card__caption"><i className="bi bi-camera-video-fill" /> Watch Our History</span>
           </button>
           <div className="sauli-story-card__copy">
@@ -222,7 +260,7 @@ export default function HomePage() {
             <h2>Discover Our Journey</h2>
             <p>{aboutText}</p>
             <div className="sauli-story-card__actions">
-              {localVideos.history && <button className="sauli-button" type="button" onClick={() => setActiveVideo("history")}>Watch the Video <i className="bi bi-arrow-right" /></button>}
+              <button className="sauli-button" type="button" onClick={() => setActiveVideo("history")}>Watch the Video <i className="bi bi-arrow-right" /></button>
               <Link className="sauli-text-link" to="/about">Learn more <i className="bi bi-arrow-right" /></Link>
             </div>
           </div>
@@ -236,7 +274,10 @@ export default function HomePage() {
           <div className="sauli-program-grid">
             {programCards.map((program) => (
               <Link className="sauli-program" to={program.href} key={program.code}>
-                <i className={`bi ${program.icon}`} aria-hidden="true" />
+                <span className="sauli-program__image" style={{ backgroundImage: `url("${program.image}")` }} aria-hidden="true" />
+                <span className="sauli-program__icon" aria-hidden="true">
+                  {program.code === "SOD" ? "</>" : program.code === "NIT" ? "⌁" : "▤"}
+                </span>
                 <strong>{program.name}</strong>
                 <span>Explore program <i className="bi bi-arrow-up-right" /></span>
               </Link>
@@ -245,35 +286,63 @@ export default function HomePage() {
         </section>
       </section>
 
-      <section className="sauli-container sauli-news" aria-labelledby="sauli-news-heading">
-        <div className="sauli-news__header">
-          <div className="sauli-section-heading">
-            <span className="sauli-heading-mark" />
-            <div><span className="sauli-label">From our community</span><h2 id="sauli-news-heading">Latest News</h2></div>
-          </div>
-          <Link className="sauli-button sauli-button--outline" to="/events">View All News <i className="bi bi-arrow-right" /></Link>
-        </div>
-        <div className="sauli-news__grid">
-          {newsItems.map((item) => {
-            const eventVideo = item.kind === "event" && (getEventVideo(item.event) || getEventAudio(item.event));
-            const imageUrl = item.image
-              ? item.image.startsWith("data:") ? item.image : mediaUrl(item.image)
-              : "";
-            return (
-              <article className="sauli-news-card" key={item.id}>
-                <div className="sauli-news-card__media">
-                  {eventVideo ? <HomeEventMedia event={item.event} /> : imageUrl ? <img src={imageUrl} alt="" loading="lazy" decoding="async" /> : <span className="sauli-news-card__placeholder"><i className={`bi ${item.kind === "announcement" ? "bi-megaphone" : "bi-calendar-event"}`} /></span>}
-                </div>
-                <div className="sauli-news-card__copy">
-                  <time dateTime={item.date || undefined}><i className="bi bi-calendar3" /> {getDate(item.date)}</time>
-                  <h3><Link to={item.href}>{item.title}</Link></h3>
-                  {item.description && <p>{item.description}</p>}
-                  <Link className="sauli-text-link" to={item.href}>Read More <i className="bi bi-arrow-right" /></Link>
-                </div>
-              </article>
-            );
-          })}
-          {newsItems.length === 0 && <p className="sauli-news__empty">School news and events will appear here.</p>}
+      <section className="sauli-container sauli-news" aria-label="Latest news and upcoming events">
+        <div className="sauli-news__columns">
+          <section aria-labelledby="sauli-news-heading">
+            <div className="sauli-news__header">
+              <div className="sauli-section-heading">
+                <span className="sauli-heading-mark" />
+                <div><span className="sauli-label">From our community</span><h2 id="sauli-news-heading">Latest News</h2></div>
+              </div>
+              <Link className="sauli-button sauli-button--outline" to="/events">View All News <i className="bi bi-arrow-right" /></Link>
+            </div>
+            <div className="sauli-news__grid">
+              {newsItems.map((item) => {
+                const eventVideo = item.kind === "event" && (getEventVideo(item.event) || getEventAudio(item.event));
+                const imageUrl = item.image
+                  ? item.image.startsWith("data:") ? item.image : mediaUrl(item.image)
+                  : "";
+                return (
+                  <article className="sauli-news-card" key={item.id}>
+                    <div className="sauli-news-card__media">
+                      {eventVideo ? <HomeEventMedia event={item.event} /> : imageUrl ? <img src={imageUrl} alt="" loading="lazy" decoding="async" /> : <span className="sauli-news-card__placeholder"><i className={`bi ${item.kind === "announcement" ? "bi-megaphone" : "bi-calendar-event"}`} /></span>}
+                    </div>
+                    <div className="sauli-news-card__copy">
+                      <time dateTime={item.date || undefined}><i className="bi bi-calendar3" /> {getDate(item.date)}</time>
+                      <h3><Link to={item.href}>{item.title}</Link></h3>
+                      {item.description && <p>{item.description}</p>}
+                      <Link className="sauli-text-link" to={item.href}>Read More <i className="bi bi-arrow-right" /></Link>
+                    </div>
+                  </article>
+                );
+              })}
+              {newsItems.length === 0 && <p className="sauli-news__empty">School news and events will appear here.</p>}
+            </div>
+          </section>
+
+          <section className="sauli-upcoming" aria-labelledby="sauli-upcoming-heading">
+            <div className="sauli-news__header">
+              <div className="sauli-section-heading">
+                <span className="sauli-heading-mark" />
+                <div><span className="sauli-label">Mark your calendar</span><h2 id="sauli-upcoming-heading">Upcoming Events</h2></div>
+              </div>
+              <Link className="sauli-button sauli-button--outline" to="/events">View Calendar <i className="bi bi-arrow-right" /></Link>
+            </div>
+            <div className="sauli-upcoming__list">
+              {upcomingEvents.map((event) => {
+                const date = event.date || event.start_date;
+                const calendar = getCalendarParts(date);
+                return (
+                  <Link className="sauli-upcoming-card" to="/events" key={event.id || event.title}>
+                    <time dateTime={date || undefined}><strong>{calendar.day}</strong><small>{calendar.month}</small></time>
+                    <span><strong>{event.title || "School event"}</strong><small>{event.description || "Join our school community."}</small></span>
+                    <i className="bi bi-arrow-right" aria-hidden="true" />
+                  </Link>
+                );
+              })}
+              {upcomingEvents.length === 0 && <p className="sauli-news__empty">No upcoming events are scheduled yet.</p>}
+            </div>
+          </section>
         </div>
       </section>
 
@@ -285,16 +354,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {activeVideo && localVideos[activeVideo] && (
+      {activeVideo && videos[activeVideo] && (
         <div className="sauli-video-backdrop" role="presentation" onClick={() => setActiveVideo(null)}>
           <section className="sauli-video-dialog" role="dialog" aria-modal="true" aria-labelledby="sauli-video-title" onClick={(event) => event.stopPropagation()}>
             <div className="sauli-video-dialog__header">
               <h2 id="sauli-video-title">{activeVideo === "presentation" ? "School Presentation" : "Lycée Saint Alexandre Sauli de Muhura — Our History"}</h2>
               <button type="button" className="sauli-video-dialog__close" aria-label="Close video" onClick={() => setActiveVideo(null)}><i className="bi bi-x-lg" /></button>
             </div>
-            <video key={activeVideo} controls autoPlay playsInline preload="none" src={localVideos[activeVideo]}>
-              Your browser does not support video playback.
-            </video>
+            <iframe
+              key={activeVideo}
+              title={activeVideo === "presentation" ? "School Presentation" : "Lycée Saint Alexandre Sauli de Muhura — Our History"}
+              src={getYouTubeEmbedUrl(videos[activeVideo])}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </section>
         </div>
       )}

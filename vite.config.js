@@ -1,5 +1,4 @@
-import { cwd } from 'node:process'
-import { defineConfig, searchForWorkspaceRoot } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
@@ -23,13 +22,6 @@ export default defineConfig({
     chunkSizeWarningLimit: 900,
   },
   server: {
-    fs: {
-      allow: [
-        searchForWorkspaceRoot(cwd()),
-        String.raw`C:\Users\Student\Downloads\SCHOOL PRESENTATION.mp4`,
-        String.raw`C:\Users\Student\Downloads\Lycée Saint Alexandre Sauli de Muhura p4.mp4`,
-      ],
-    },
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
