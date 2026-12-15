@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
-import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI } from "../api/services";
+import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI, galleryAPI, staffAPI } from "../api/services";
+import { getVideoEmbedUrl } from "../utils/helpers";
 import Seo from "../components/Seo";
 import HeroTypingText from "../components/HeroTypingText";
 import "./HomePage.css";
@@ -14,6 +15,8 @@ const slides = [
   { src: "/assets/img/photos/sod1.jpg", alt: "Software Development students seated at computers in class" },
   { src: "/assets/img/photos/sod2.jpg", alt: "Software Development students working together in class" },
   { src: "/assets/img/photos/sod10.jpg", alt: "Software Development students seated together in class" },
+  { src: "/assets/img/photos/sod-community.jpg", alt: "Software Development students gathered together at school" },
+  { src: "/assets/img/photos/student-collaboration.jpg", alt: "Students collaborating in a classroom" },
   { src: "/assets/img/photos/csa3.jpg", alt: "Computer Systems and Architecture students learning about hardware in class" },
 ];
 
@@ -31,7 +34,10 @@ const videos = {
 };
 
 const getDate = (value) => value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase() : "SCHOOL";
-const getYouTubeEmbedUrl = ({ id, start }) => `https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1&rel=0`;
+const getHomepageVideoEmbedUrl = ({ id, start }) => getVideoEmbedUrl(
+  `https://youtu.be/${id}?t=${start}s`,
+  { autoplay: true, origin: window.location.origin }
+);
 const getYouTubeThumbnailUrl = ({ id }) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 const getCalendarParts = (value) => {
   const date = value ? new Date(value) : null;
@@ -47,11 +53,37 @@ const getEventVideo = (event) => event.video_url || event.video_path || event.vi
   || (/\.(mp4|webm|ogg|avi|mov|mkv)(\?.*)?$/i.test(event.image_path || "") ? event.image_path : "");
 const getEventAudio = (event) => event.audio_url || event.audio_path || event.audio
   || (/\.(mp3|wav|ogg|m4a|aac|flac)(\?.*)?$/i.test(event.image_path || "") ? event.image_path : "");
+const getResponseItems = (data) => Array.isArray(data) ? data : Array.isArray(data?.items) ? data.items : null;
+const getLocalEvents = () => {
+  try {
+    const storedEvents = JSON.parse(window.localStorage.getItem("school_frontend_events_v1") || "[]");
+    if (!Array.isArray(storedEvents)) throw new Error("Stored homepage events are not a list.");
+    return storedEvents;
+  } catch (error) {
+    console.error("Failed to read locally stored homepage events:", error);
+    return [];
+  }
+};
+const sortEventsByDate = (items) =>
+  [...items].sort((a, b) => new Date(b.date || b.created_at || 0) - new Date(a.date || a.created_at || 0));
 
 function HomeEventMedia({ event }) {
   const video = getEventVideo(event);
   const audio = getEventAudio(event);
   if (video) {
+    const embedUrl = getVideoEmbedUrl(video, { origin: window.location.origin });
+    if (embedUrl) {
+      return (
+        <iframe
+          className="home-event-video"
+          src={embedUrl}
+          title={`${event.title || "School event"} video`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="origin"
+        />
+      );
+    }
     return <video className="home-event-video" controls playsInline preload="metadata" src={mediaUrl(video)}>Your browser does not support video playback.</video>;
   }
   if (audio) {
@@ -65,8 +97,16 @@ function HomeEventMedia({ event }) {
 
 export default function HomePage() {
   const [events, setEvents] = useState([]);
+  const [eventsLoading, setEventsLoading] = useState(true);
+  const [eventsError, setEventsError] = useState(false);
   const [latestAnnouncement, setLatestAnnouncement] = useState(null);
   const [departments, setDepartments] = useState([]);
+  const [staff, setStaff] = useState([]);
+  const [staffLoading, setStaffLoading] = useState(true);
+  const [staffError, setStaffError] = useState(false);
+  const [galleryItems, setGalleryItems] = useState([]);
+  const [galleryLoading, setGalleryLoading] = useState(true);
+  const [galleryError, setGalleryError] = useState(false);
   const [content, setContent] = useState({});
   const [slide, setSlide] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
@@ -88,6 +128,46 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
     let loadingAnnouncement = false;
+    const loadList = async (request, label, setItems, setError, setLoading) => {
+      try {
+        const { data } = await request();
+        const items = getResponseItems(data);
+        if (!items) throw new Error(`The ${label} service returned an invalid response.`);
+        if (active) {
+          setItems(items);
+          if (setError) setError(false);
+        }
+      } catch (error) {
+        console.error(`Failed to load homepage ${label}:`, error);
+        if (active) {
+          setItems([]);
+          if (setError) setError(true);
+        }
+      } finally {
+        if (active && setLoading) setLoading(false);
+      }
+    };
+    const loadEvents = async () => {
+      try {
+        const { data } = await eventsAPI.getAll();
+        const backendEvents = getResponseItems(data);
+        if (!backendEvents) throw new Error("The events service returned an invalid response.");
+        const localEvents = getLocalEvents();
+        const mergedEvents = [...localEvents, ...backendEvents.filter((event) => !localEvents.some((local) => String(local.id) === String(event.id)))];
+        if (active) {
+          setEvents(sortEventsByDate(mergedEvents).slice(0, 3));
+          setEventsError(false);
+        }
+      } catch (error) {
+        console.error("Failed to load homepage events:", error);
+        if (active) {
+          setEventsError(true);
+          setEvents(sortEventsByDate(getLocalEvents()).slice(0, 3));
+        }
+      } finally {
+        if (active) setEventsLoading(false);
+      }
+    };
     const loadLatestAnnouncement = async () => {
       if (loadingAnnouncement || document.visibilityState === "hidden") return;
       loadingAnnouncement = true;
@@ -121,20 +201,18 @@ export default function HomePage() {
       }
     };
 
-    Promise.all([
-      eventsAPI.getAll().catch(() => ({ data: [] })),
-      departmentsAPI.getAll().catch(() => ({ data: [] })),
-      contentAPI.getGrouped().catch(() => ({ data: {} })),
-    ]).then(([eventRes, departmentRes, contentRes]) => {
-      if (!active) return;
-      const newestFirst = (items, dateKey = "created_at") => [...(items || [])].sort((a, b) => new Date(b[dateKey] || b.created_at || 0) - new Date(a[dateKey] || a.created_at || 0));
-      let localEvents = [];
-      try { localEvents = JSON.parse(window.localStorage.getItem("school_frontend_events_v1") || "[]"); } catch { localEvents = []; }
-      const mergedEvents = [...localEvents, ...(eventRes.data || []).filter((event) => !localEvents.some((local) => String(local.id) === String(event.id)))];
-      setEvents(newestFirst(mergedEvents, "date").slice(0, 3));
-      setDepartments(departmentRes.data || []);
-      setContent(contentRes.data || {});
-    });
+    loadEvents();
+    loadList(departmentsAPI.getAll, "departments", setDepartments);
+    loadList(staffAPI.getAll, "staff", setStaff, setStaffError, setStaffLoading);
+    loadList(galleryAPI.getAll, "gallery", setGalleryItems, setGalleryError, setGalleryLoading);
+    contentAPI.getGrouped()
+      .then(({ data }) => {
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("The homepage content service returned an invalid response.");
+        }
+        if (active) setContent(data);
+      })
+      .catch((error) => console.error("Failed to load homepage content:", error));
     loadLatestAnnouncement();
     const refreshTimer = window.setInterval(loadLatestAnnouncement, 15000);
     window.addEventListener("focus", loadLatestAnnouncement);
@@ -205,6 +283,9 @@ export default function HomePage() {
     })
     .sort((a, b) => new Date(a.date || a.start_date) - new Date(b.date || b.start_date))
     .slice(0, 2);
+  const homepagePhotos = galleryItems
+    .filter((item) => String(item?.media_type || "").toLowerCase() === "image" && (item.media_path || item.image_path || item.image_url))
+    .slice(0, 4);
   const aboutText = about?.content?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
     || "Lycée St Alexandre Sauli de Muhura is a Catholic secondary school run by the Barnabite Fathers, committed to providing holistic education, moral values, and practical skills to help students build a better future.";
 
@@ -286,6 +367,50 @@ export default function HomePage() {
         </section>
       </section>
 
+      <section className="sauli-home-data-section sauli-container" aria-labelledby="sauli-gallery-heading">
+        <div className="sauli-home-section-heading">
+          <div><span className="sauli-label">From our community</span><h2 id="sauli-gallery-heading">School Gallery</h2></div>
+          <Link className="sauli-button sauli-button--outline" to="/gallery">View All Photos <i className="bi bi-arrow-right" /></Link>
+        </div>
+        {homepagePhotos.length > 0 && (
+          <div className="sauli-home-gallery__grid">
+            {homepagePhotos.map((photo) => {
+              const photoPath = photo.media_path || photo.image_path || photo.image_url;
+              return (
+                <Link to="/gallery" className="sauli-home-gallery__photo" key={photo.id || photoPath}>
+                  <img src={mediaUrl(photoPath)} alt={photo.title || "School gallery"} loading="lazy" decoding="async" />
+                </Link>
+              );
+            })}
+          </div>
+        )}
+        {galleryLoading && <p className="sauli-home-data-message" role="status">Loading school photos…</p>}
+        {!galleryLoading && galleryError && <p className="sauli-home-data-message" role="status">School photos are temporarily unavailable.</p>}
+        {!galleryLoading && !galleryError && homepagePhotos.length === 0 && <p className="sauli-home-data-message">School photos will appear here when the gallery is updated.</p>}
+      </section>
+
+      <section className="sauli-home-data-section sauli-container" aria-labelledby="sauli-staff-heading">
+        <div className="sauli-home-section-heading">
+          <div><span className="sauli-label">Our school community</span><h2 id="sauli-staff-heading">Meet Our Staff</h2></div>
+          <Link className="sauli-button sauli-button--outline" to="/trainers">Meet All Staff <i className="bi bi-arrow-right" /></Link>
+        </div>
+        {staff.length > 0 && (
+          <div className="sauli-home-staff__grid">
+            {staff.slice(0, 3).map((member) => (
+              <article className="sauli-home-staff__card" key={member.id || member.name}>
+                {member.image_path
+                  ? <img src={mediaUrl(member.image_path)} alt={member.name ? `Portrait of ${member.name}` : "School staff member"} loading="lazy" decoding="async" />
+                  : <span className="sauli-home-staff__placeholder"><i className="bi bi-person-fill" aria-hidden="true" /></span>}
+                <div><h3>{member.name || "Staff member"}</h3><p>{member.position || member.title || "School staff"}</p></div>
+              </article>
+            ))}
+          </div>
+        )}
+        {staffLoading && <p className="sauli-home-data-message" role="status">Loading staff…</p>}
+        {!staffLoading && staffError && <p className="sauli-home-data-message" role="status">Staff information is temporarily unavailable.</p>}
+        {!staffLoading && !staffError && staff.length === 0 && <p className="sauli-home-data-message">Staff profiles will appear here when available.</p>}
+      </section>
+
       <section className="sauli-container sauli-news" aria-label="Latest news and upcoming events">
         <div className="sauli-news__columns">
           <section aria-labelledby="sauli-news-heading">
@@ -296,6 +421,7 @@ export default function HomePage() {
               </div>
               <Link className="sauli-button sauli-button--outline" to="/events">View All News <i className="bi bi-arrow-right" /></Link>
             </div>
+            {eventsError && <p className="sauli-home-data-message" role="status">Recent events are temporarily unavailable.</p>}
             <div className="sauli-news__grid">
               {newsItems.map((item) => {
                 const eventVideo = item.kind === "event" && (getEventVideo(item.event) || getEventAudio(item.event));
@@ -316,7 +442,11 @@ export default function HomePage() {
                   </article>
                 );
               })}
-              {newsItems.length === 0 && <p className="sauli-news__empty">School news and events will appear here.</p>}
+              {newsItems.length === 0 && (
+                <p className="sauli-news__empty">
+                  {eventsLoading ? "Loading school news and events…" : eventsError ? "School news and events are temporarily unavailable." : "School news and events will appear here."}
+                </p>
+              )}
             </div>
           </section>
 
@@ -340,9 +470,20 @@ export default function HomePage() {
                   </Link>
                 );
               })}
-              {upcomingEvents.length === 0 && <p className="sauli-news__empty">No upcoming events are scheduled yet.</p>}
+              {eventsLoading && upcomingEvents.length === 0 && <p className="sauli-news__empty">Loading upcoming events…</p>}
+              {!eventsLoading && eventsError && <p className="sauli-news__empty">Upcoming events are temporarily unavailable.</p>}
+              {!eventsLoading && !eventsError && upcomingEvents.length === 0 && <p className="sauli-news__empty">No upcoming events are scheduled yet.</p>}
             </div>
           </section>
+        </div>
+      </section>
+
+      <section className="sauli-home-christmas sauli-container" aria-label="Christmas greetings">
+        <img src="/assets/img/photos/christmas-greeting.jpg" alt="Merry Christmas" loading="lazy" decoding="async" />
+        <div>
+          <span className="sauli-label">Seasonal greetings</span>
+          <h2>Merry Christmas from our school community</h2>
+          <p>Wishing our students, families, and friends peace and joy this season.</p>
         </div>
       </section>
 
@@ -364,10 +505,10 @@ export default function HomePage() {
             <iframe
               key={activeVideo}
               title={activeVideo === "presentation" ? "School Presentation" : "Lycée Saint Alexandre Sauli de Muhura — Our History"}
-              src={getYouTubeEmbedUrl(videos[activeVideo])}
+              src={getHomepageVideoEmbedUrl(videos[activeVideo])}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
+              referrerPolicy="origin"
             />
           </section>
         </div>

@@ -36,7 +36,7 @@ export const ASSETS_BASE_URL = resolveAssetsBaseUrl(API_BASE_URL);
 
 export const api = axios.create({
   baseURL: API_BASE_URL ? `${API_BASE_URL}/api` : "/api",
-  timeout: 10000,
+  timeout: 60000,
 });
 
 const IDEMPOTENT_METHODS = new Set(["get", "head", "options"]);

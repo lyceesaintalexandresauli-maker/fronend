@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { api } from "../api/client";
 import NavTree from "./NavTree";
+import "./InteriorPages.css";
 
 const departmentPrograms = [
   { id: "trade-fad", label: "Fashion Design (FAD)", href: "/fad", children: [] },
@@ -76,8 +77,8 @@ const fallbackNavigation = [
   { id: 4, label: "Staff", href: "/trainers", children: [] },
   newsMenu,
   { id: 6, label: "Announcements", href: "/anouncement", children: [] },
-  departmentMenu,
   aipLiaisonMenu,
+  departmentMenu,
   { id: 14, label: "Contact", href: "/contact", children: [] },
 ];
 
@@ -136,6 +137,11 @@ const withTradeLinks = (items) => {
     cleanNavigation[liaisonIndex] = aipLiaisonMenu;
   } else {
     cleanNavigation.splice(contactIndex < 0 ? cleanNavigation.length : contactIndex, 0, aipLiaisonMenu);
+  }
+  const updatedLiaisonIndex = cleanNavigation.findIndex((item) => item?.label === aipLiaisonMenu.label);
+  const updatedDepartmentIndex = cleanNavigation.findIndex((item) => item?.label === departmentMenu.label);
+  if (updatedLiaisonIndex > updatedDepartmentIndex && updatedDepartmentIndex >= 0) {
+    cleanNavigation.splice(updatedDepartmentIndex, 0, cleanNavigation.splice(updatedLiaisonIndex, 1)[0]);
   }
   return cleanNavigation;
 };
@@ -265,7 +271,7 @@ export default function Layout() {
   }, []);
 
   return (
-    <div className="app-shell index-page">
+    <div className={`app-shell index-page${pathname === "/" ? " homepage-shell" : ""}`}>
       <header
         id="header"
         className="header fixed-top"
@@ -286,20 +292,24 @@ export default function Layout() {
       >
         <div className="container-fluid px-3 px-sm-4 d-flex align-items-center justify-content-between">
           <Link to="/" className="logo d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
-            <img
-              src="/assets/img/logo1.jpg"
-              alt="School Logo"
-              style={{
-                width: "clamp(44px, 4vw, 58px)",
-                height: "clamp(44px, 4vw, 58px)",
-                objectFit: "contain",
-                backgroundColor: "rgba(255,255,255,0.9)",
-                padding: "2px",
-                borderRadius: "12px",
-                border: "1px solid rgba(255,255,255,0.45)",
-                boxShadow: "0 8px 18px rgba(0,0,0,0.12)",
-              }}
-            />
+            <span className="school-logo-stack">
+              <img className="school-logo-cap" src="/assets/img/school-santa-cap.png" alt="" aria-hidden="true" />
+              <img
+                className="school-logo-crest"
+                src="/assets/img/logo1.jpg"
+                alt="School Logo"
+                style={{
+                  width: "clamp(44px, 4vw, 58px)",
+                  height: "clamp(44px, 4vw, 58px)",
+                  objectFit: "contain",
+                  backgroundColor: "rgba(255,255,255,0.9)",
+                  padding: "2px",
+                  borderRadius: "12px",
+                  border: "1px solid rgba(255,255,255,0.45)",
+                  boxShadow: "0 8px 18px rgba(0,0,0,0.12)",
+                }}
+              />
+            </span>
             <div className="d-block" style={{ minWidth: 0 }}>
               <h1
                 className="mb-0 text-white fw-bold"
@@ -344,11 +354,11 @@ export default function Layout() {
       <Outlet />
 
       <footer id="footer" className="footer" style={{
-        background: "var(--brand-accent-glass)",
-        backdropFilter: "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
-        WebkitBackdropFilter: "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
-        borderTop: "1px solid rgba(255, 255, 255, 0.24)",
-        boxShadow: "0 -6px 26px rgba(15, 23, 42, 0.16)",
+        background: pathname === "/" ? "#ffffff" : "var(--brand-accent-glass)",
+        backdropFilter: pathname === "/" ? "none" : "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
+        WebkitBackdropFilter: pathname === "/" ? "none" : "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
+        borderTop: pathname === "/" ? "1px solid #e5e7eb" : "1px solid rgba(255, 255, 255, 0.24)",
+        boxShadow: pathname === "/" ? "0 -3px 14px rgba(15, 23, 42, 0.06)" : "0 -6px 26px rgba(15, 23, 42, 0.16)",
       }}>
         <div className="footer-content">
           <div className="footer-section footer-school-brand">
@@ -357,21 +367,21 @@ export default function Layout() {
           </div>
 
           <div className="footer-section">
-            <h4 style={{ fontFamily: "var(--font-display)", color: "#fff" }}>Quick Links</h4>
+            <h4 style={{ fontFamily: "var(--font-display)", color: pathname === "/" ? "#22304a" : "#fff" }}>Quick Links</h4>
             <div className="footer-quick-links">
               <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Student Results</Link><a href="/aip-liaison-book" target="_blank" rel="noopener noreferrer">AIP Liaison</a><Link to="/contact">Contact</Link>
             </div>
           </div>
 
           <div className="footer-section">
-            <h4 style={{ fontFamily: "var(--font-display)", color: "#fff" }}>Contact Information</h4>
-            <p style={{ color: "rgba(255,255,255,0.92)" }}><i className="bi bi-geo-alt-fill" /> Muhura, Rwanda</p>
-            {boot.settings.primary_phone && <p style={{ color: "rgba(255,255,255,0.92)" }}><i className="bi bi-telephone-fill" /> {boot.settings.primary_phone}</p>}
-            <p style={{ color: "rgba(255,255,255,0.92)" }}><i className="bi bi-envelope-fill" /> {boot.settings.primary_email || "lycemuhur@gmail.com"}</p>
+            <h4 style={{ fontFamily: "var(--font-display)", color: pathname === "/" ? "#22304a" : "#fff" }}>Contact Information</h4>
+            <p style={{ color: pathname === "/" ? "#475569" : "rgba(255,255,255,0.92)" }}><i className="bi bi-geo-alt-fill" /> Muhura, Rwanda</p>
+            {boot.settings.primary_phone && <p style={{ color: pathname === "/" ? "#475569" : "rgba(255,255,255,0.92)" }}><i className="bi bi-telephone-fill" /> {boot.settings.primary_phone}</p>}
+            <p style={{ color: pathname === "/" ? "#475569" : "rgba(255,255,255,0.92)" }}><i className="bi bi-envelope-fill" /> {boot.settings.primary_email || "lycemuhur@gmail.com"}</p>
           </div>
 
           <div className="footer-section">
-            <h4 style={{ fontFamily: "var(--font-display)", color: "#fff" }}>Follow Us</h4>
+            <h4 style={{ fontFamily: "var(--font-display)", color: pathname === "/" ? "#22304a" : "#fff" }}>Follow Us</h4>
             <div className="social-icons">
               <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style={{ background: "rgba(255,255,255,0.9)", color: "#1f2937", borderColor: "rgba(255,255,255,0.6)" }}><i className="bi bi-facebook"></i></a>
               <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" title="X / Twitter" style={{ background: "rgba(255,255,255,0.9)", color: "#1f2937", borderColor: "rgba(255,255,255,0.6)" }}><i className="bi bi-twitter"></i></a>
@@ -381,8 +391,8 @@ export default function Layout() {
             </div>
           </div>
         </div>
-        <div className="footer-bottom" style={{ color: "rgba(255,255,255,0.85)", borderTop: "1px solid rgba(255, 255, 255, 0.22)" }}>
-          &copy; {new Date().getFullYear()} <strong style={{ color: "#fff" }}>LYCEE SAINT ALEXANDRE SAULI DE MUHURA</strong> All Rights Reserved
+        <div className="footer-bottom" style={{ color: pathname === "/" ? "#64748b" : "rgba(255,255,255,0.85)", borderTop: pathname === "/" ? "1px solid #e5e7eb" : "1px solid rgba(255, 255, 255, 0.22)" }}>
+          &copy; {new Date().getFullYear()} <strong style={{ color: pathname === "/" ? "#22304a" : "#fff" }}>LYCEE SAINT ALEXANDRE SAULI DE MUHURA</strong> All Rights Reserved
         </div>
       </footer>
 
