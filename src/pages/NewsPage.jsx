@@ -80,8 +80,6 @@ const newsImageSlides = [
   },
 ];
 
-const heroSlideshowImages = galleryImages.map((image) => image.src);
-
 const newsItems = [
   {
     category: "Entertainment",
@@ -252,7 +250,6 @@ export default function NewsPage() {
         title="News & School Life"
         description="Stories, student life, and the practical learning that brings our school community together."
         breadcrumbLabel="News"
-        backgroundImages={heroSlideshowImages}
       />
 
       <div className="container news-dashboard-container">

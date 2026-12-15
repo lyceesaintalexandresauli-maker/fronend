@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { resultsAPI } from "../api/services";
+import useGalleryHeroImage from "../hooks/useGalleryHeroImage";
 import Seo from "../components/Seo";
-import AcademicHero from "../components/AcademicHero";
+import { useAuth } from "../context/AuthContext";
 import { getLevelLabel, getProgramForLevel, STUDENT_LEVELS } from "../constants/studentLevels";
 import "./StudentResultsPage.css";
 
@@ -195,6 +197,14 @@ export default function StudentResultsPage() {
   const [results, setResults] = useState([]);
   const [message, setMessage] = useState("");
   const [searchBusy, setSearchBusy] = useState(false);
+  const [portalMode, setPortalMode] = useState("student");
+  const [adminEmail, setAdminEmail] = useState("");
+  const [adminPassword, setAdminPassword] = useState("");
+  const [adminBusy, setAdminBusy] = useState(false);
+  const [adminMessage, setAdminMessage] = useState("");
+  const heroImage = useGalleryHeroImage();
+  const navigate = useNavigate();
+  const { loginStep1 } = useAuth();
 
   const handleLookup = async (event) => {
     event.preventDefault();
@@ -221,70 +231,98 @@ export default function StudentResultsPage() {
     setClassLevel("");
   };
 
+  const handleAdminLogin = async (event) => {
+    event.preventDefault();
+    setAdminBusy(true);
+    setAdminMessage("");
+    try {
+      const login = await loginStep1(adminEmail.trim(), adminPassword);
+      if (!login.ok) {
+        setAdminMessage(login.error || "Unable to sign in. Please check your details.");
+        return;
+      }
+      if (login.data?.user?.role === "admin") {
+        navigate("/admin/workspace", { replace: true });
+      } else {
+        setAdminMessage("This account does not have administrator access.");
+      }
+    } finally {
+      setAdminBusy(false);
+    }
+  };
+
   return (
-    <main className="main student-results-page">
+    <main id="results-portal" className="main student-results-page portal-page">
       <Seo
-        title="Student Results"
-        description="Search and view published student examination results from Lycée Saint Alexandre Sauli."
+        title="Portal"
+        description="Student results and secure administrator access for Lycée Saint Alexandre Sauli."
         path="/results"
         robots="noindex,nofollow"
       />
-      <AcademicHero
-        title="Student Results"
-        eyebrow="STUDENT RESULT SERVICE"
-        description="Enter the student’s full name and program/level to view published examination results."
-      />
+      <section className="portal-shell">
+        <div className="portal-hero">
+          <div
+            key={heroImage}
+            className="portal-hero-photo"
+            style={{ backgroundImage: `url("${heroImage}")` }}
+            aria-hidden="true"
+          />
+          <div className="portal-brand"><span><i className="bi bi-mortarboard-fill" /></span><strong>LYCÉE SAINT ALEXANDRE SAULI</strong></div>
+          <h1>Your school portal, <span>all in one place.</span></h1>
+          <p>Access published student results and secure school administration from one simple, trusted place.</p>
+          <Link className="portal-back" to="/"><i className="bi bi-arrow-left" /> Back to Home</Link>
+          <div className="portal-features" aria-label="Portal features">
+            <div><i className="bi bi-shield-check" /><span><strong>Secure access</strong><small>Protected school records</small></span></div>
+            <div><i className="bi bi-file-earmark-text" /><span><strong>Published results</strong><small>Fast student record lookup</small></span></div>
+            <div><i className="bi bi-laptop" /><span><strong>Simple management</strong><small>One clear workspace</small></span></div>
+          </div>
+        </div>
 
-      <section className="container student-results-content">
-        {results.length > 0 ? (
-          <section className="student-results-list" aria-label="Published results">
-            <div className="student-results-list-heading">
-              <div><span>Published records for</span><h2>{results[0].student_name}</h2></div>
-              <div className="student-results-actions">
-                <button className="student-results-print" type="button" onClick={() => window.print()}>
-                  <i className="bi bi-printer me-2" />Print results
-                </button>
-                <button className="student-results-search-again" type="button" onClick={handleSearchAnother}>
-                  <i className="bi bi-search me-2" />Search another student
-                </button>
-              </div>
+        <div className="portal-card-wrap">
+          <section className="portal-card" aria-label="Portal sign in">
+            <div className="portal-card-heading">
+              <span className="portal-heading-icon"><i className="bi bi-grid-fill" /></span>
+              <div><h2>Welcome back</h2><p>Please choose your portal access.</p></div>
             </div>
-            {results.map((result) => <ResultCard key={result.id} result={result} />)}
-          </section>
-        ) : (
-          <>
-            <form className="student-results-panel student-results-form" onSubmit={handleLookup}>
-              <div>
-                <h2>Find a student’s result</h2>
-                <p>Capital letters do not matter. Small spelling mistakes are accepted; select the correct program and level.</p>
-              </div>
-              <label>
-                <span>Student full name</span>
-                <input
-                  autoComplete="off"
-                  maxLength={160}
-                  minLength={2}
-                  onChange={(event) => setStudentName(event.target.value)}
-                  placeholder="For example: Alex Smith"
-                  required
-                  value={studentName}
-                />
-              </label>
-              <label>
-                <span>Program / level</span>
-                <select onChange={(event) => setClassLevel(event.target.value)} required value={classLevel}>
-                  <option value="">Select program / level</option>
-                  {STUDENT_LEVELS.map((level) => <option key={level.value} value={level.value}>{level.label}</option>)}
-                </select>
-              </label>
-              <button className="student-results-submit" disabled={searchBusy} type="submit">
-                {searchBusy ? "Searching…" : "Get Result"}
+
+            <div className="portal-role-switch" role="tablist" aria-label="Portal access type">
+              <button className={portalMode === "student" ? "active" : ""} type="button" role="tab" aria-selected={portalMode === "student"} onClick={() => setPortalMode("student")}>
+                <i className="bi bi-person-fill" /> Student
               </button>
-            </form>
-            {message && <p className="student-results-message" role="status">{message}</p>}
-          </>
-        )}
-        <p className="student-results-privacy">Only published results are shown. Contact the school if a published result is missing.</p>
+              <button className={portalMode === "admin" ? "active" : ""} type="button" role="tab" aria-selected={portalMode === "admin"} onClick={() => setPortalMode("admin")}>
+                <i className="bi bi-person-workspace" /> Administrator
+              </button>
+            </div>
+
+            {portalMode === "admin" ? (
+              <form className="portal-login-form" onSubmit={handleAdminLogin}>
+                <label><span>Email address</span><div className="portal-input"><i className="bi bi-envelope" /><input type="email" autoComplete="email" required value={adminEmail} onChange={(event) => setAdminEmail(event.target.value)} placeholder="Enter your email" /></div></label>
+                <label><span>Password</span><div className="portal-input"><i className="bi bi-lock" /><input type="password" autoComplete="current-password" required value={adminPassword} onChange={(event) => setAdminPassword(event.target.value)} placeholder="Enter password" /></div></label>
+                <button className="portal-primary portal-admin" disabled={adminBusy} type="submit"><i className="bi bi-box-arrow-in-right" />{adminBusy ? "Signing in…" : "Sign in as Administrator"}</button>
+                {adminMessage && <p className="portal-message" role="alert">{adminMessage}</p>}
+              </form>
+            ) : results.length > 0 ? (
+              <section className="student-results-list portal-results" aria-label="Published results">
+                <div className="student-results-list-heading">
+                  <div><span>Published records for</span><h2>{results[0].student_name}</h2></div>
+                  <div className="student-results-actions">
+                    <button className="student-results-print" type="button" onClick={() => window.print()}><i className="bi bi-printer" />Print</button>
+                    <button className="student-results-search-again" type="button" onClick={handleSearchAnother}><i className="bi bi-search" />Search again</button>
+                  </div>
+                </div>
+                {results.map((result) => <ResultCard key={result.id} result={result} />)}
+              </section>
+            ) : (
+              <form className="portal-login-form" onSubmit={handleLookup}>
+                <label><span>Student full name</span><div className="portal-input"><i className="bi bi-person" /><input autoComplete="off" maxLength={160} minLength={2} required value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Enter full name" /></div></label>
+                <label><span>Program / level</span><div className="portal-input portal-select"><i className="bi bi-journal-text" /><select required value={classLevel} onChange={(event) => setClassLevel(event.target.value)}><option value="">Select program / level</option>{STUDENT_LEVELS.map((level) => <option key={level.value} value={level.value}>{level.label}</option>)}</select></div></label>
+                <button className="portal-primary portal-student" disabled={searchBusy} type="submit"><i className="bi bi-search" />{searchBusy ? "Searching…" : "View Student Results"}</button>
+                {message && <p className="portal-message" role="status">{message}</p>}
+              </form>
+            )}
+            <p className="portal-secure"><i className="bi bi-shield-lock-fill" /> Secure access · Published school records only</p>
+          </section>
+        </div>
       </section>
     </main>
   );

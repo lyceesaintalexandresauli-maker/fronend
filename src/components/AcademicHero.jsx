@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HeroTypingText from "./HeroTypingText";
+import useGalleryHeroImage from "../hooks/useGalleryHeroImage";
 import "../pages/AcademicPage.css";
 
 export default function AcademicHero({
@@ -9,43 +9,26 @@ export default function AcademicHero({
   descriptionHtml,
   eyebrow,
   breadcrumbLabel,
-  backgroundImage = "/assets/img/photos/csa1.jpg",
-  backgroundImages,
 }) {
   const heroTitle = String(title || "Lycée Saint Alexandre Sauli").trim();
   const heroDescription = String(description || "").trim() ||
     "Discover learning, practical skills, and opportunities to grow in our school community.";
   const richDescription = typeof descriptionHtml === "string" ? descriptionHtml.trim() : "";
   const [titleLead, ...titleRest] = heroTitle.split(/\s+/);
-  const [backgroundImageIndex, setBackgroundImageIndex] = useState(0);
-  const slideshowImages = backgroundImages?.length ? backgroundImages : null;
-
-  useEffect(() => {
-    if (!slideshowImages || slideshowImages.length < 2) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    const intervalId = window.setInterval(() => {
-      setBackgroundImageIndex((index) => (index + 1) % slideshowImages.length);
-    }, 6000);
-
-    return () => window.clearInterval(intervalId);
-  }, [slideshowImages]);
+  const slideshowImage = useGalleryHeroImage();
 
   return (
     <div className="page-title" data-aos="fade">
       <section
         className="academic-hero"
-        style={slideshowImages ? undefined : { backgroundImage: `url("${backgroundImage}")` }}
         aria-labelledby="academic-hero-title"
       >
-        {slideshowImages && (
-          <div
-            key={slideshowImages[backgroundImageIndex]}
-            className="academic-hero-slideshow-image"
-            style={{ backgroundImage: `url("${slideshowImages[backgroundImageIndex]}")` }}
-            aria-hidden="true"
-          />
-        )}
+        <div
+          key={slideshowImage}
+          className="academic-hero-slideshow-image"
+          style={{ backgroundImage: `url("${slideshowImage}")` }}
+          aria-hidden="true"
+        />
         <div className="academic-hero-inner">
           <HeroTypingText text={eyebrow || heroTitle} />
           <h1 id="academic-hero-title">

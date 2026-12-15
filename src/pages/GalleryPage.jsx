@@ -3,6 +3,7 @@ import { galleryAPI } from "../api/services";
 import { mediaUrl } from "../api/client";
 import Seo from "../components/Seo";
 import AcademicHero from "../components/AcademicHero";
+import { bundledPhotos, mergeGalleryItems } from "../utils/galleryImages";
 
 const PAGE_SIZE = 20;
 const TRADE_FILTERS = [
@@ -14,22 +15,6 @@ const TRADE_FILTERS = [
   { code: "ACC", label: "ACC" },
 ];
 const TRADE_CODES = TRADE_FILTERS.slice(1).map(({ code }) => code);
-
-const bundledPhotoAssets = import.meta.glob("../assets/trade-gallery/*.jpg", {
-  eager: true,
-  import: "default",
-  query: "?url",
-});
-const bundledPhotos = Object.entries(bundledPhotoAssets)
-  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }))
-  .map(([path, media_path], index) => ({
-    id: `bundled-photo-${path.split("/").pop()}`,
-    title: `School photo ${String(index + 1).padStart(2, "0")}`,
-    description: "A photograph from the Lycée Saint Alexandre Sauli school community.",
-    media_path,
-    media_type: "image",
-    isBundled: true,
-  }));
 
 const getTradeCode = (item) => {
   const fields = [
@@ -94,18 +79,7 @@ export default function GalleryPage() {
         }
 
         if (alive) {
-          const backendImageNames = new Set(
-            backendItems
-              .filter((item) => item?.media_type === "image" && item.media_path)
-              .map((item) => String(item.media_path).split(/[\\/]/).pop().toLocaleLowerCase())
-          );
-          setGallery([
-            ...backendItems,
-            ...bundledPhotos.filter((photo) => {
-              const fileName = photo.id.slice("bundled-photo-".length).toLocaleLowerCase();
-              return !backendImageNames.has(fileName);
-            }),
-          ]);
+          setGallery(mergeGalleryItems(backendItems));
         }
       })
       .catch((err) => {

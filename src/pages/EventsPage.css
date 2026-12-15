@@ -471,3 +471,4 @@
   .events-page>.events-filter-bar { grid-template-columns:minmax(0,1fr); }
   .events-page .events-search-button { grid-column:auto; width:100%; }
 }
+

@@ -55,8 +55,8 @@ const PAGE_META = {
     robots: "noindex,nofollow",
   },
   "/results": {
-    title: "Student Results",
-    description: "Search and view published student examination results from Lycee Saint Alexandre Sauli de Muhura.",
+    title: "Portal",
+    description: "Student result access and administrator portal for Lycee Saint Alexandre Sauli de Muhura.",
     robots: "noindex,nofollow",
   },
   "/timetables": {

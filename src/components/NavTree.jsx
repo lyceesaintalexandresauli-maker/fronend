@@ -42,7 +42,7 @@ export default function NavTree({ items = [], onNavigate, depth = 0, includeMobi
         const target = isResultsItem ? "/results" : mapHref(item.href);
         const active = pathname === target;
         const hasChildren = Array.isArray(item.children) && item.children.length > 0;
-        const displayLabel = isResultsItem ? "Student Results" : item.label;
+        const displayLabel = isResultsItem ? "Portal" : item.label;
         const label = String(item.label || "").trim().toLowerCase();
         const isDepartmentItem = depth === 0 && ["departments", "trades"].includes(label);
         const isContactItem = depth === 0 && label === "contact";

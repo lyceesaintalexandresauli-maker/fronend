@@ -60,7 +60,7 @@ const departmentMenu = { id: "departments-menu", label: "Departments", href: nul
 const aipLiaisonMenu = {
   id: "aip-liaison",
   label: "AIP Liaison",
-  href: "/aip-liaison-book",
+  href: "/aip-liaison-book/",
   children: [],
 };
 const tradePaths = new Set(["/fad", "/acc", "/sod", "/csa", "/nit"]);
@@ -197,6 +197,7 @@ export default function Layout() {
   });
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const isResultsPage = pathname.replace(/\/+$/, "") === "/results";
 
   useEffect(() => {
     const load = async () => {
@@ -271,8 +272,8 @@ export default function Layout() {
   }, []);
 
   return (
-    <div className={`app-shell index-page${pathname === "/" ? " homepage-shell" : ""}`}>
-      <header
+    <div className={`app-shell index-page${pathname === "/" ? " homepage-shell" : ""}${isResultsPage ? " portal-standalone" : ""}`}>
+      {!isResultsPage && <header
         id="header"
         className="header fixed-top"
         style={{
@@ -338,7 +339,7 @@ export default function Layout() {
               className="header-results-link ms-3 d-none d-xl-inline-block px-3 py-2 fw-bold text-decoration-none flex-shrink-0"
               to="/results"
             >
-              Student Results
+              Portal
             </Link>
             <i
               className={`mobile-nav-toggle d-xl-none bi ms-3 ${menuOpen ? "bi-x" : "bi-list"}`}
@@ -347,13 +348,13 @@ export default function Layout() {
             ></i>
           </nav>
         </div>
-      </header>
+      </header>}
 
-      <div className="header-spacer" />
+      {!isResultsPage && <div className="header-spacer" />}
 
       <Outlet />
 
-      <footer id="footer" className="footer" style={{
+      {!isResultsPage && <footer id="footer" className="footer" style={{
         background: pathname === "/" ? "#ffffff" : "var(--brand-accent-glass)",
         backdropFilter: pathname === "/" ? "none" : "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
         WebkitBackdropFilter: pathname === "/" ? "none" : "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
@@ -369,7 +370,7 @@ export default function Layout() {
           <div className="footer-section">
             <h4 style={{ fontFamily: "var(--font-display)", color: pathname === "/" ? "#22304a" : "#fff" }}>Quick Links</h4>
             <div className="footer-quick-links">
-              <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Student Results</Link><a href="/aip-liaison-book" target="_blank" rel="noopener noreferrer">AIP Liaison</a><Link to="/contact">Contact</Link>
+              <Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/academic">Academics</Link><Link to="/trainers">Teachers & Staff</Link><Link to="/events">News & Events</Link><Link to="/results">Portal</Link><a href="/aip-liaison-book/" target="_blank" rel="noopener noreferrer">AIP Liaison</a><Link to="/contact">Contact</Link>
             </div>
           </div>
 
@@ -394,9 +395,9 @@ export default function Layout() {
         <div className="footer-bottom" style={{ color: pathname === "/" ? "#64748b" : "rgba(255,255,255,0.85)", borderTop: pathname === "/" ? "1px solid #e5e7eb" : "1px solid rgba(255, 255, 255, 0.22)" }}>
           &copy; {new Date().getFullYear()} <strong style={{ color: pathname === "/" ? "#22304a" : "#fff" }}>LYCEE SAINT ALEXANDRE SAULI DE MUHURA</strong> All Rights Reserved
         </div>
-      </footer>
+      </footer>}
 
-      <a href="/" id="scroll-top" className="scroll-top d-flex align-items-center justify-content-center" style={{
+      {!isResultsPage && <a href="/" id="scroll-top" className="scroll-top d-flex align-items-center justify-content-center" style={{
         background: "var(--brand-accent-glass)",
         backdropFilter: "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
         WebkitBackdropFilter: "blur(var(--glass-blur)) saturate(var(--glass-saturate))",
@@ -404,7 +405,7 @@ export default function Layout() {
         boxShadow: "0 8px 32px rgba(15, 23, 42, 0.16)",
       }}>
         <i className="bi bi-arrow-up-short"></i>
-      </a>
+      </a>}
     </div>
   );
 }

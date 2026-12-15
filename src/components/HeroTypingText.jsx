@@ -1,40 +1,83 @@
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useState } from "react";
 import "./HeroTypingText.css";
 
-function TypedPhrase({ text }) {
-  const [visibleCharacters, setVisibleCharacters] = useState(() => (
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? text.length
-      : 0
-  ));
+const prefersReducedMotion = () => (
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+);
+
+function TypedPhrase({
+  text,
+  loop = false,
+  typingSpeed = 45,
+  deletingSpeed = 24,
+  pauseDuration = 1800,
+}) {
+  const [visibleCharacters, setVisibleCharacters] = useState(() => prefersReducedMotion() ? text.length : 0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let characterIndex = 0;
-    const intervalId = window.setInterval(() => {
-      characterIndex += 1;
-      setVisibleCharacters(characterIndex);
-      if (characterIndex >= text.length) window.clearInterval(intervalId);
-    }, 45);
+    if (prefersReducedMotion()) return undefined;
 
-    return () => window.clearInterval(intervalId);
-  }, [text]);
+    let characterIndex = 0;
+    let deleting = false;
+    let timeoutId;
+
+    const advance = () => {
+      if (!deleting && characterIndex < text.length) {
+        characterIndex += 1;
+        setVisibleCharacters(characterIndex);
+        timeoutId = window.setTimeout(advance, typingSpeed);
+      } else if (!deleting && loop) {
+        timeoutId = window.setTimeout(() => {
+          deleting = true;
+          advance();
+        }, pauseDuration);
+      } else if (deleting && characterIndex > 0) {
+        characterIndex -= 1;
+        setVisibleCharacters(characterIndex);
+        timeoutId = window.setTimeout(advance, deletingSpeed);
+      } else if (deleting && loop) {
+        timeoutId = window.setTimeout(() => {
+          deleting = false;
+          advance();
+        }, pauseDuration / 3);
+      }
+    };
+
+    timeoutId = window.setTimeout(advance, typingSpeed);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [deletingSpeed, loop, pauseDuration, text, typingSpeed]);
 
   return (
     <>
-      <span aria-hidden="true">
+      <span aria-hidden="true" className="hero-live-text-visible">
         {text.slice(0, visibleCharacters)}
-        {visibleCharacters < text.length && <span className="hero-live-text-caret" />}
+        {(!prefersReducedMotion() && loop || visibleCharacters < text.length) && <span className="hero-live-text-caret" />}
       </span>
       <span className="hero-live-text-accessible">{text}</span>
     </>
   );
 }
 
-export default function HeroTypingText({ text, className = "" }) {
-  return (
-    <p className={`hero-live-text ${className}`.trim()}>
-      <TypedPhrase key={text} text={text} />
-    </p>
+export default function HeroTypingText({
+  text,
+  className = "",
+  as: Element = "p",
+  loop = false,
+  typingSpeed,
+  deletingSpeed,
+  pauseDuration,
+}) {
+  return createElement(
+    Element,
+    { className: `hero-live-text ${className}`.trim() },
+    <TypedPhrase
+      key={text}
+      text={text}
+      loop={loop}
+      typingSpeed={typingSpeed}
+      deletingSpeed={deletingSpeed}
+      pauseDuration={pauseDuration}
+    />
   );
 }
