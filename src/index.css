@@ -1893,3 +1893,96 @@ body.index-page,
   box-shadow: none !important;
   pointer-events: none;
 }
+
+@media (min-width: 1600px) {
+  #root .app-shell #header {
+    box-sizing: border-box;
+    height: 120px !important;
+    min-height: 120px !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    background: linear-gradient(
+      90deg,
+      #d46e32 0%,
+      #d5753c 21%,
+      #d36d3a 42%,
+      #c55c20 63%,
+      #cd6427 84%,
+      #cc6326 100%
+    ) !important;
+    box-shadow: 0 3px 12px rgba(80, 42, 24, 0.12) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  #root .app-shell #header::before {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(to bottom, #f5ddda 0 50%, #fff8f7 50% 100%);
+    content: "";
+    pointer-events: none;
+  }
+
+  #root .app-shell #header > .container-fluid {
+    height: 100%;
+    min-height: 120px !important;
+    gap: clamp(24px, 2.1vw, 40px) !important;
+    padding-inline: clamp(24px, 2.1vw, 40px) !important;
+  }
+
+  #root .app-shell #header .logo {
+    gap: 13px !important;
+  }
+
+  #root .app-shell #header .logo img {
+    width: 93px !important;
+    height: 93px !important;
+    flex: 0 0 93px;
+    border-radius: 18px !important;
+  }
+
+  #root .app-shell #header .logo > div {
+    max-width: 220px !important;
+  }
+
+  #root .app-shell #header .logo h1,
+  #root .app-shell #header .logo p {
+    font-family: "Poppins", "Open Sans", sans-serif;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.05 !important;
+  }
+
+  #root .app-shell #header #navmenu .menu-links > li > a {
+    padding: 0.48rem 0.08rem !important;
+    font-family: "Poppins", "Open Sans", sans-serif;
+    font-size: clamp(19px, 1.15vw, 22px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+  }
+
+  #root .app-shell #header #navmenu .menu-links > li > a.active::after {
+    right: 0.08rem !important;
+    bottom: -0.25rem !important;
+    left: 0.08rem !important;
+    height: 3px !important;
+  }
+
+  #root .app-shell #header #navmenu > a.header-results-link {
+    width: 163px !important;
+    min-height: 69px !important;
+    margin-left: 22px !important;
+    border-radius: 23px !important;
+    color: #c94f12 !important;
+    font-size: 20px !important;
+  }
+
+  #root .app-shell .header-spacer {
+    height: 120px;
+  }
+}

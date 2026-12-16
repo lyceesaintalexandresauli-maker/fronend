@@ -5,9 +5,8 @@ import { bundledPhotos, mergeGalleryItems } from "../utils/galleryImages";
 
 const bundledImageUrls = bundledPhotos.map((photo) => photo.media_path);
 
-export default function useGalleryHeroImage() {
+export function useGalleryImages() {
   const [images, setImages] = useState(bundledImageUrls);
-  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -33,6 +32,13 @@ export default function useGalleryHeroImage() {
     return () => { active = false; };
   }, []);
 
+  return images;
+}
+
+export default function useGalleryHeroImage() {
+  const images = useGalleryImages();
+  const [activeIndex, setActiveIndex] = useState(0);
+
   useEffect(() => {
     if (images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return undefined;
@@ -45,5 +51,5 @@ export default function useGalleryHeroImage() {
     return () => window.clearInterval(intervalId);
   }, [images.length]);
 
-  return images[activeIndex] || bundledImageUrls[0];
+  return images[activeIndex % images.length] || bundledImageUrls[0];
 }
