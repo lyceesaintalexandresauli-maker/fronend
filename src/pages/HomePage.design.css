@@ -838,6 +838,197 @@
   }
 }
 
+/* Compact final sizing for the two requested card groups. */
+.sauli-home .sauli-feature-row {
+  grid-template-rows:220px;
+}
+
+.sauli-home .sauli-story-card__poster,
+.sauli-home .sauli-story-card__poster > img,
+.sauli-home .sauli-top-student {
+  min-height:180px;
+}
+
+.sauli-home .sauli-top-student {
+  background:#f3f5f7;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program-grid {
+  gap:14px;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program {
+  min-height:0;
+  padding:0;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__image {
+  height:150px;
+  background-color:#f3f5f7;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:contain;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__content {
+  padding:14px 16px 16px;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program strong {
+  font-size:1rem;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__description {
+  font-size:.72rem;
+  -webkit-line-clamp:2;
+}
+
+@media (min-width:651px) and (max-width:900px) {
+  .sauli-home .sauli-feature-row {
+    grid-template-rows:195px;
+  }
+
+  .sauli-home .sauli-story-card__poster,
+  .sauli-home .sauli-story-card__poster > img,
+  .sauli-home .sauli-top-student {
+    min-height:165px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program__image {
+    height:130px;
+  }
+}
+
+@media (max-width:650px) {
+  .sauli-home .sauli-feature-row {
+    grid-template-rows:auto;
+  }
+
+  .sauli-home .sauli-story-card,
+  .sauli-home .sauli-top-student,
+  .sauli-home .sauli-story-card__poster,
+  .sauli-home .sauli-story-card__poster > img {
+    min-height:180px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program__image {
+    height:180px;
+  }
+}
+
+/* Editorial card treatment matching the reference layout. */
+.sauli-home .sauli-academic-programs .sauli-program-grid {
+  gap:18px;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program {
+  display:flex;
+  min-height:0;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #e5e9ee;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 9px 26px rgba(20,39,67,.09);
+  text-align:left;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program:hover {
+  border-color:#d9e1e8;
+  box-shadow:0 14px 32px rgba(20,39,67,.14);
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__image {
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:220px;
+  flex:none;
+  background-color:#edf1f5;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program > i {
+  display:none;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__content {
+  display:flex;
+  min-width:0;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:18px 20px 20px;
+  color:var(--sauli-navy);
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__meta {
+  margin-bottom:7px;
+  color:var(--sauli-orange-dark);
+  font-size:.68rem;
+  font-weight:850;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program strong {
+  margin-bottom:8px;
+  color:var(--sauli-navy);
+  font-size:1.18rem;
+  line-height:1.18;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__description {
+  display:-webkit-box;
+  margin:0 0 14px;
+  overflow:hidden;
+  color:var(--sauli-muted);
+  font-size:.78rem;
+  line-height:1.5;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__link {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:auto;
+  color:#1976d2;
+  font-size:.76rem;
+  font-weight:800;
+}
+
+@media(max-width:900px) {
+  .sauli-home .sauli-academic-programs .sauli-program__image {
+    height:185px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program__content {
+    padding:15px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program strong {
+    font-size:1rem;
+  }
+}
+
+@media(max-width:650px) {
+  .sauli-home .sauli-academic-programs .sauli-program-grid {
+    gap:14px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program__image {
+    height:220px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sauli-hero__image {
     animation: none;
@@ -1732,74 +1923,104 @@ body:has(.homepage-shell) { margin: 0; }
   border-radius: 10px;
   background: #edf1f5;
 }
-.sauli-home-gallery__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease; }
+.sauli-home-gallery__photo img { display: block; width: 100%; height: 100%; object-fit: cover; animation: sauli-gallery-image-in .45s ease both; transition: transform .2s ease; }
 .sauli-home-gallery__photo:hover img { transform: scale(1.04); }
-.sauli-home-staff__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.sauli-home-staff__card {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: 72px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  padding: 11px;
-  border: 1px solid #ece9e5;
-  border-radius: 10px;
-  background: #fff;
+@keyframes sauli-gallery-image-in {
+  from { opacity: .35; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
 }
-.sauli-home-staff__card > img,
+.sauli-home-staff__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sauli-home-staff__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e6e9ed;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 39, 67, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.sauli-home-staff__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(20, 39, 67, .14);
+}
+.sauli-home-staff__photo {
+  display: grid;
+  height: 224px;
+  place-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #e9edf1;
+  background: linear-gradient(145deg, #f7f9fb, #edf2f6);
+}
+.sauli-home-staff__photo > img,
 .sauli-home-staff__placeholder {
   display: grid;
-  width: 72px;
-  height: 72px;
+  width: 100%;
+  height: 100%;
   place-items: center;
   overflow: hidden;
-  border-radius: 50%;
-  background: #f0f4f8;
-  color: var(--sauli-orange);
-  font-size: 1.8rem;
+  border-radius: 8px;
+  color: #78889a;
+  font-size: 2.4rem;
 }
-.sauli-home-staff__card > img { object-fit: cover; }
-.sauli-home-staff__card h3 { margin: 0 0 4px; color: var(--sauli-navy); font-size: .86rem; font-weight: 800; }
-.sauli-home-staff__card p { margin: 0; color: var(--sauli-muted); font-size: .7rem; }
+.sauli-home-staff__photo > img {
+  object-fit: contain;
+  object-position: center;
+}
+.sauli-home-staff__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+}
+.sauli-home-staff__card h3 { margin: 0 0 5px; color: var(--sauli-navy); font-size: .98rem; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.sauli-home-staff__card p { margin: 0; color: var(--sauli-muted); font-size: .78rem; line-height: 1.5; }
+.sauli-home-staff__card .sauli-home-staff__role {
+  margin-bottom: 10px;
+  color: var(--sauli-orange);
+  font-size: .74rem;
+  font-weight: 750;
+}
+.sauli-home-staff__card .sauli-home-staff__bio {
+  display: -webkit-box;
+  margin-bottom: 14px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.sauli-home-staff__email {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: auto;
+  color: var(--sauli-navy);
+  font-size: .73rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.sauli-home-staff__email i { flex: 0 0 auto; color: var(--sauli-orange); }
+.sauli-home-staff__email:hover,
+.sauli-home-staff__email:focus-visible { color: var(--sauli-orange); text-decoration: underline; }
+.sauli-home-staff__email:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .sauli-home .sauli-home-data-message { margin: 0; padding: 12px; color: var(--sauli-muted); font-size: .8rem; }
 .sauli-home-christmas {
   display: flex;
-  align-items: stretch;
-  gap: clamp(16px, 3vw, 30px);
+  align-items: center;
+  gap: 18px;
   margin-bottom: 18px;
-  padding: clamp(16px, 2.4vw, 28px);
+  padding: 14px;
   border: 1px solid #ece9e5;
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 4px 15px rgba(20, 39, 67, .06);
 }
-.sauli-home-christmas__art {
-  position: relative;
-  display: grid;
-  flex: 0 0 220px;
-  min-height: 210px;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #fff7f0;
-}
-.sauli-home-christmas__noel { display: block; width: 100%; height: 100%; max-height: 250px; object-fit: contain; }
-.sauli-home-christmas__cap {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  width: clamp(34px, 4vw, 52px);
-  height: auto;
-  transform: rotate(12deg);
-  pointer-events: none;
-}
-.sauli-home-christmas__copy { min-width: 0; flex: 1 1 auto; }
-.sauli-home-christmas__copy h2 { margin: 5px 0 8px; color: var(--sauli-navy); font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
-.sauli-home-christmas__copy > p { margin: 0 0 9px; color: var(--sauli-muted); font-size: .86rem; line-height: 1.65; }
-.sauli-home-christmas__date { color: var(--sauli-orange) !important; font-weight: 800; }
-.sauli-home-christmas__greeting { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--sauli-orange); border-radius: 0 8px 8px 0; background: #fff7f0; }
-.sauli-home-christmas__greeting strong { display: block; margin-bottom: 4px; color: var(--sauli-navy); font-size: .95rem; }
-.sauli-home-christmas__greeting p { margin: 0; color: var(--sauli-muted); font-size: .82rem; line-height: 1.6; }
+.sauli-home-christmas > img { display: block; width: 228px; max-width: 100%; height: auto; flex: none; border-radius: 7px; }
+.sauli-home-christmas h2 { margin: 4px 0; color: var(--sauli-navy); font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.sauli-home-christmas p { margin: 0; color: var(--sauli-muted); font-size: .8rem; }
 @media (max-width: 900px) {
   .sauli-home-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sauli-home-staff__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1809,6 +2030,391 @@ body:has(.homepage-shell) { margin: 0; }
   .sauli-home-gallery__photo { height: 125px; }
   .sauli-home-staff__grid { grid-template-columns: 1fr; }
   .sauli-home-christmas { flex-direction: column; align-items: center; text-align: center; }
-  .sauli-home-christmas__art { width: min(100%, 240px); min-height: 180px; flex-basis: auto; }
-  .sauli-home-christmas__greeting { text-align: left; }
+}
+
+/* Keep the Home card layout generous without changing the surrounding page structure. */
+.sauli-home .sauli-story-card__poster,
+.sauli-home .sauli-story-card__poster > img {
+  min-height: 0;
+}
+.sauli-home .sauli-program { min-height: 110.4px; }
+.sauli-home .sauli-home-gallery__photo { height: 172.5px; }
+.sauli-home .sauli-home-staff__card { min-height: 105.8px; }
+@media (prefers-reduced-motion: reduce) {
+  .sauli-home-staff__card { transition: none; }
+  .sauli-home-staff__card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.sauli-home .sauli-home-staff__card { min-height: 105.8px; }
+.sauli-home .sauli-news-card__media,
+.sauli-home .sauli-news-card__media > img,
+.sauli-home .sauli-news-card__media > video,
+.sauli-home .sauli-news-card__media > .home-event-video,
+.sauli-home .sauli-news-card__placeholder { min-height: 135.7px; }
+.sauli-home .sauli-upcoming-card { min-height: 60px; }
+}
+
+@media (max-width: 650px) {
+  .sauli-home .sauli-home-gallery__photo { height: 143.75px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sauli-home-gallery__photo img { animation: none; }
+}
+
+/* Glassy school-family callout with a rotating gallery background. */
+.sauli-home .sauli-join {
+  isolation:isolate;
+  background:rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
+}
+
+.sauli-home .sauli-join__image,
+.sauli-home .sauli-join__shade {
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.sauli-home .sauli-join__image {
+  object-fit:cover;
+  object-position:center 48%;
+  animation:sauli-join-image-in .8s ease both;
+}
+
+.sauli-home .sauli-join__shade {
+  z-index:-1;
+  background:
+    linear-gradient(90deg, rgba(239, 105, 0, .78), rgba(217, 78, 0, .62)),
+    rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+
+.sauli-home .sauli-join__content {
+  min-height:92px;
+  margin-block:18px;
+  padding:14px 18px;
+  border:1px solid rgba(255, 255, 255, .42);
+  border-radius:18px;
+  background:rgba(255, 255, 255, .16);
+  box-shadow:
+    0 14px 34px rgba(59, 27, 10, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .32);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  backdrop-filter:blur(16px) saturate(135%);
+}
+
+.sauli-home .sauli-join__icon {
+  border-right-color:rgba(255, 255, 255, .55);
+}
+
+.sauli-home .sauli-button--light {
+  border-color:rgba(255, 255, 255, .65);
+  background:rgba(255, 255, 255, .88);
+  box-shadow:0 8px 20px rgba(52, 23, 8, .16);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+
+@keyframes sauli-join-image-in {
+  from { opacity:.35; transform:scale(1.025); }
+  to { opacity:1; transform:scale(1); }
+}
+
+@media(max-width:650px) {
+  .sauli-home .sauli-join__content {
+    min-height:112px;
+    margin-block:12px;
+    padding:12px;
+    border-radius:15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .sauli-home .sauli-join__image {
+    animation:none;
+  }
+}
+
+/* Replace the former program slot with two polished student highlights. */
+.sauli-home .sauli-top-students-card {
+  min-width:0;
+  padding:12px;
+  border:1px solid #e9e6e1;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 10px 28px rgba(20,39,67,.09);
+}
+
+.sauli-home .sauli-top-students-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+
+.sauli-home .sauli-top-student {
+  position:relative;
+  display:block;
+  min-width:0;
+  min-height:150px;
+  overflow:hidden;
+  border:1px solid #ece8e2;
+  border-radius:11px;
+  background:#edf1f5;
+}
+
+.sauli-home .sauli-top-student__placeholder {
+  display:grid;
+  width:100%;
+  height:100%;
+  min-height:150px;
+  place-items:center;
+  align-content:center;
+  gap:8px;
+  padding:18px;
+  background:linear-gradient(135deg, rgba(244,247,250,.96), rgba(230,236,241,.96));
+  color:#81909e;
+  text-align:center;
+}
+
+.sauli-home .sauli-top-student__placeholder > i {
+  font-size:2.1rem;
+}
+
+.sauli-home .sauli-top-student__placeholder > span {
+  max-width:180px;
+  color:#697886;
+  font-size:.62rem;
+  font-weight:700;
+  line-height:1.35;
+  text-transform:none;
+}
+
+.sauli-home .sauli-top-student > div {
+  position:absolute;
+  right:7px;
+  bottom:7px;
+  left:7px;
+  display:grid;
+  gap:2px;
+  padding:8px 10px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:9px;
+  background:rgba(9,39,90,.82);
+  color:#fff;
+  backdrop-filter:blur(8px);
+}
+
+.sauli-home .sauli-top-student span {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#ffd19f;
+  font-size:.55rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.sauli-home .sauli-top-student strong {
+  overflow:hidden;
+  font-size:.68rem;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.sauli-home .sauli-academic-programs {
+  padding-block:14px 18px;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:0;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program {
+  min-height:190px;
+  padding:112px 12px 12px;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program__image {
+  height:104px;
+  background-color:#f3f5f7;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:contain;
+}
+
+.sauli-home .sauli-academic-programs .sauli-program > i {
+  top:89px;
+}
+
+@media(max-width:900px) {
+  .sauli-home .sauli-top-student,
+  .sauli-home .sauli-top-student > img {
+    min-height:160px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program {
+    min-height:170px;
+    padding-top:98px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program__image {
+    height:90px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program > i {
+    top:75px;
+  }
+}
+
+@media(max-width:650px) {
+  .sauli-home .sauli-top-students-card {
+    min-height:0;
+  }
+
+  .sauli-home .sauli-top-student,
+  .sauli-home .sauli-top-student > img {
+    min-height:210px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program-grid {
+    grid-template-columns:1fr;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program {
+    min-height:180px;
+    padding-top:108px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program__image {
+    height:100px;
+  }
+
+  .sauli-home .sauli-academic-programs .sauli-program > i {
+    top:85px;
+  }
+}
+
+/* Refine the highlighted feature cards without compressing their content. */
+.sauli-home .sauli-feature-row {
+  grid-template-rows: 276px;
+  gap: 16px;
+  padding-block: 14px 18px;
+}
+.sauli-home .sauli-story-card,
+.sauli-home .sauli-programs-card {
+  border-color: #e9e6e1;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(20, 39, 67, .09);
+}
+.sauli-home .sauli-story-card__copy {
+  padding: clamp(16px, 2vw, 26px);
+}
+.sauli-home .sauli-story-card__copy h2 {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+}
+.sauli-home .sauli-story-card__copy > p {
+  font-size: .72rem;
+  line-height: 1.45;
+  -webkit-line-clamp: 3;
+}
+.sauli-home .sauli-story-card__poster,
+.sauli-home .sauli-story-card__poster > img {
+  min-height: 276px;
+}
+.sauli-home .sauli-top-students-card {
+  display:flex;
+  flex-direction:column;
+}
+.sauli-home .sauli-top-students-grid {
+  flex:1;
+}
+.sauli-home .sauli-top-student,
+.sauli-home .sauli-top-student > img {
+  min-height:226px;
+}
+.sauli-home .sauli-programs-card {
+  padding: 12px;
+}
+.sauli-home .sauli-program-grid {
+  gap: 10px;
+  margin-top: 10px;
+}
+.sauli-home .sauli-program {
+  min-height: 132px;
+  padding: 70px 7px 9px;
+  border-radius: 11px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.sauli-home .sauli-program:hover {
+  transform: translateY(-2px);
+  border-color: #f1c6a8;
+  box-shadow: 0 8px 18px rgba(20, 39, 67, .1);
+}
+.sauli-home .sauli-program__image {
+  height: 67px;
+}
+.sauli-home .sauli-program > i {
+  top: 52px;
+  width: 30px;
+  height: 30px;
+  font-size: .85rem;
+}
+.sauli-home .sauli-program strong {
+  font-size: .68rem;
+}
+
+@media (min-width: 651px) and (max-width: 900px) {
+  .sauli-home .sauli-feature-row {
+    grid-template-rows: 235px;
+    gap: 10px;
+  }
+  .sauli-home .sauli-program {
+    min-height: 116px;
+    padding-top: 61px;
+  }
+  .sauli-home .sauli-program__image { height: 58px; }
+  .sauli-home .sauli-program > i { top: 43px; }
+  .sauli-home .sauli-story-card__poster,
+  .sauli-home .sauli-story-card__poster > img,
+  .sauli-home .sauli-top-student,
+  .sauli-home .sauli-top-student > img {
+    min-height:235px;
+  }
+}
+
+@media (max-width: 650px) {
+  .sauli-home .sauli-feature-row {
+    grid-template-rows: auto;
+    gap: 12px;
+    padding-block: 12px 16px;
+  }
+  .sauli-home .sauli-story-card {
+    min-height: 285px;
+  }
+  .sauli-home .sauli-programs-card {
+    min-height: 195px;
+  }
+  .sauli-home .sauli-program {
+    min-height: 132px;
+  }
+  .sauli-home .sauli-story-card__poster,
+  .sauli-home .sauli-story-card__poster > img,
+  .sauli-home .sauli-top-student,
+  .sauli-home .sauli-top-student > img {
+    min-height:285px;
+  }
 }

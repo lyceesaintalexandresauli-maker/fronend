@@ -118,7 +118,7 @@ export default function RouteSeo() {
     return {
       ...base,
       url: siteUrl,
-      logo: `${siteUrl.replace(/\/$/, "")}/assets/img/logo1.jpg`,
+      logo: `${siteUrl.replace(/\/$/, "")}/assets/img/school-crest.png`,
       sameAs: [siteUrl],
     };
   }, [siteUrl]);

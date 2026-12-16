@@ -33,7 +33,7 @@ export default function Seo({
   const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const resolvedImage = image
     ? absoluteUrl(siteUrl, image)
-    : absoluteUrl(siteUrl, "/assets/img/logo1.jpg");
+    : absoluteUrl(siteUrl, "/assets/img/school-crest.png");
   const jsonLd = structuredData ? JSON.stringify(structuredData) : "";
 
   return (

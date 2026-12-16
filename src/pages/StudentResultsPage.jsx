@@ -202,9 +202,15 @@ export default function StudentResultsPage() {
   const [adminPassword, setAdminPassword] = useState("");
   const [adminBusy, setAdminBusy] = useState(false);
   const [adminMessage, setAdminMessage] = useState("");
+  const [visibleRoleLabel, setVisibleRoleLabel] = useState(null);
   const heroImage = useGalleryHeroImage();
   const navigate = useNavigate();
   const { loginStep1 } = useAuth();
+
+  const selectPortalMode = (mode) => {
+    setPortalMode(mode);
+    setVisibleRoleLabel((current) => current === mode ? null : mode);
+  };
 
   const handleLookup = async (event) => {
     event.preventDefault();
@@ -286,11 +292,29 @@ export default function StudentResultsPage() {
             </div>
 
             <div className="portal-role-switch" role="tablist" aria-label="Portal access type">
-              <button className={portalMode === "student" ? "active" : ""} type="button" role="tab" aria-selected={portalMode === "student"} onClick={() => setPortalMode("student")}>
-                <i className="bi bi-person-fill" /> Student
+              <button
+                className={`${portalMode === "student" ? "active" : ""} ${visibleRoleLabel === "student" ? "show-label" : ""}`}
+                type="button"
+                role="tab"
+                aria-label="Student access"
+                aria-selected={portalMode === "student"}
+                aria-expanded={visibleRoleLabel === "student"}
+                onClick={() => selectPortalMode("student")}
+              >
+                <i className="bi bi-person-fill" aria-hidden="true" />
+                <span>Student</span>
               </button>
-              <button className={portalMode === "admin" ? "active" : ""} type="button" role="tab" aria-selected={portalMode === "admin"} onClick={() => setPortalMode("admin")}>
-                <i className="bi bi-person-workspace" /> Administrator
+              <button
+                className={`${portalMode === "admin" ? "active" : ""} ${visibleRoleLabel === "admin" ? "show-label" : ""}`}
+                type="button"
+                role="tab"
+                aria-label="Administrator access"
+                aria-selected={portalMode === "admin"}
+                aria-expanded={visibleRoleLabel === "admin"}
+                onClick={() => selectPortalMode("admin")}
+              >
+                <i className="bi bi-person-workspace" aria-hidden="true" />
+                <span>Administrator</span>
               </button>
             </div>
 

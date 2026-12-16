@@ -3,22 +3,12 @@ import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
 import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI, galleryAPI, staffAPI } from "../api/services";
 import { getVideoEmbedUrl } from "../utils/helpers";
+import { useGalleryImages } from "../hooks/useGalleryHeroImage";
 import Seo from "../components/Seo";
 import HeroTypingText from "../components/HeroTypingText";
+import { mergeGalleryItems } from "../utils/galleryImages";
 import "./HomePage.css";
 import "./HomePage.design.css";
-
-const slides = [
-  { src: "/assets/img/photos/sod0.jpg", alt: "Software Development students seated in class" },
-  { src: "/assets/img/photos/nit1.jpg", alt: "Networking students seated at computers in class" },
-  { src: "/assets/img/photos/sod3.jpg", alt: "Software Development students learning at computers" },
-  { src: "/assets/img/photos/sod1.jpg", alt: "Software Development students seated at computers in class" },
-  { src: "/assets/img/photos/sod2.jpg", alt: "Software Development students working together in class" },
-  { src: "/assets/img/photos/sod10.jpg", alt: "Software Development students seated together in class" },
-  { src: "/assets/img/photos/sod-community.jpg", alt: "Software Development students gathered together at school" },
-  { src: "/assets/img/photos/student-collaboration.jpg", alt: "Students collaborating in a classroom" },
-  { src: "/assets/img/photos/csa3.jpg", alt: "Computer Systems and Architecture students learning about hardware in class" },
-];
 
 const trades = [
   { code: "ACC", icon: "bi-calculator", name: "Accounting and Business", description: "The Accounting Department equips students with practical and theoretical skills in financial management and business.", href: "/acc" },
@@ -31,6 +21,55 @@ const trades = [
 const videos = {
   presentation: { id: "KLHB4piLkFM", start: 3 },
   history: { id: "HAD2wAsw_I8", start: 69 },
+};
+
+const staffPhotos = [
+  { name: "bonette", path: "/assets/img/staff/1778158871261_Bonette.jpg" },
+  { name: "karenzi", path: "/assets/img/staff/1778341059780_Karenzi.jpg" },
+  { name: "claude", path: "/assets/img/staff/1778341527566_Claude.jpg" },
+  { name: "fidele", path: "/assets/img/staff/1778341677631_Fidele.jpg" },
+  { name: "clever", path: "/assets/img/staff/1778341924128_Clever.jpg" },
+  { name: "antoin", path: "/assets/img/staff/1778341995367_Antoin.jpg" },
+  { name: "emile", path: "/assets/img/staff/1778342075294_Emile.jpg" },
+  { name: "anastase", path: "/assets/img/staff/1778342107124_Anastase.jpg" },
+  { name: "new", path: "/assets/img/staff/1778342290123_New.jpg" },
+  { name: "venutsie", path: "/assets/img/staff/1778342377875_Venutsie.jpg" },
+  { name: "louise", path: "/assets/img/staff/1778342442371_Louise.jpg" },
+  { name: "kwizera", path: "/assets/img/staff/1778342603322_kwizera.jpg" },
+  { name: "niyonzima", path: "/assets/img/staff/1778342944235_Niyonzima.jpg" },
+  { name: "eraste", path: "/assets/img/staff/1778342985512_Eraste.jpg" },
+  { name: "cecile", path: "/assets/img/staff/1778343316617_Cecile.jpg" },
+  { name: "musafiri", path: "/assets/img/staff/1778343351858_Musafiri.jpg" },
+  { name: "muvara", path: "/assets/img/staff/1778343405794_Muvara.jpg" },
+  { name: "pascal", path: "/assets/img/staff/1778343971938_Pascal.jpg" },
+  { name: "xavier", path: "/assets/img/staff/1778344881895_xavier.jpg" },
+  { name: "musigi", path: "/assets/img/staff/1778344935900_Musigi.jpg" },
+];
+
+const schoolStaffEmail = "lyceesaintalexandresauli@gmail.com";
+const localStaffProfiles = staffPhotos
+  .map(({ name, path }) => ({
+    id: `local-${name}`,
+    name: `${name.charAt(0).toUpperCase()}${name.slice(1)}`,
+    position: "Teacher",
+    email: schoolStaffEmail,
+    image_path: path,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const normalizeStaffPhotoName = (value) =>
+  String(value ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/);
+
+const getStaffPhoto = (member) => {
+  const nameParts = normalizeStaffPhotoName(member.name);
+  const matchingPhoto = staffPhotos.find(({ name }) => nameParts.includes(name));
+  return matchingPhoto?.path || (member.image_path ? mediaUrl(member.image_path) : "");
 };
 
 const getDate = (value) => value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase() : "SCHOOL";
@@ -95,6 +134,36 @@ function HomeEventMedia({ event }) {
   return <span className="home-event-placeholder"><i className="bi bi-calendar-event" /></span>;
 }
 
+function HomeGalleryPhoto({ photos, offset }) {
+  const [activeIndex, setActiveIndex] = useState(offset % photos.length);
+
+  useEffect(() => {
+    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % photos.length);
+    }, 4500);
+    return () => window.clearInterval(intervalId);
+  }, [photos.length]);
+
+  const photo = photos[activeIndex % photos.length];
+  const photoPath = photo.media_path || photo.image_path || photo.image_url;
+
+  return (
+    <Link to="/gallery" className="sauli-home-gallery__photo" aria-label={`View ${photo.title || "school gallery"} photo`}>
+      <img
+        key={photo.id || photoPath}
+        src={mediaUrl(photoPath)}
+        alt={photo.alt_text || photo.title || "School gallery"}
+        loading="lazy"
+        decoding="async"
+      />
+    </Link>
+  );
+}
+
 export default function HomePage() {
   const [events, setEvents] = useState([]);
   const [eventsLoading, setEventsLoading] = useState(true);
@@ -108,13 +177,33 @@ export default function HomePage() {
   const [galleryLoading, setGalleryLoading] = useState(true);
   const [galleryError, setGalleryError] = useState(false);
   const [content, setContent] = useState({});
+  const heroImages = useGalleryImages();
   const [slide, setSlide] = useState(0);
+  const [joinSlide, setJoinSlide] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
+  const homepageStaff = staff.length
+    ? staff
+    : staffLoading || staffError
+      ? []
+      : localStaffProfiles;
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlide((current) => (current + 1) % slides.length), 3000);
+    if (heroImages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    const timer = window.setInterval(() => setSlide((current) => (current + 1) % heroImages.length), 6000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [heroImages.length]);
+
+  useEffect(() => {
+    if (heroImages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setJoinSlide((current) => (current + 1) % heroImages.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [heroImages.length]);
 
   useEffect(() => {
     if (!activeVideo) return undefined;
@@ -204,7 +293,25 @@ export default function HomePage() {
     loadEvents();
     loadList(departmentsAPI.getAll, "departments", setDepartments);
     loadList(staffAPI.getAll, "staff", setStaff, setStaffError, setStaffLoading);
-    loadList(galleryAPI.getAll, "gallery", setGalleryItems, setGalleryError, setGalleryLoading);
+    galleryAPI.getAll()
+      .then(({ data }) => {
+        const items = getResponseItems(data);
+        if (!items) throw new Error("The gallery service returned an invalid response.");
+        if (active) {
+          setGalleryItems(mergeGalleryItems(items));
+          setGalleryError(false);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to load homepage gallery:", error);
+        if (active) {
+          setGalleryItems(mergeGalleryItems([]));
+          setGalleryError(true);
+        }
+      })
+      .finally(() => {
+        if (active) setGalleryLoading(false);
+      });
     contentAPI.getGrouped()
       .then(({ data }) => {
         if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -283,9 +390,15 @@ export default function HomePage() {
     })
     .sort((a, b) => new Date(a.date || a.start_date) - new Date(b.date || b.start_date))
     .slice(0, 2);
-  const homepagePhotos = galleryItems
-    .filter((item) => String(item?.media_type || "").toLowerCase() === "image" && (item.media_path || item.image_path || item.image_url))
-    .slice(0, 4);
+  const homepageGalleryPhotos = galleryItems
+    .filter((item) => String(item?.media_type || "").toLowerCase() === "image" && (item.media_path || item.image_path || item.image_url));
+  const homepagePhotos = homepageGalleryPhotos.slice(0, 4);
+  const topStudents = [
+    { label: "Top-performing Female Student", placeholder: "Photo of the top-performing female student will be announced" },
+    { label: "Top-performing Male Student", placeholder: "Photo of the top-performing male student will be announced" },
+  ];
+  const heroImage = heroImages[slide % heroImages.length] || heroImages[0];
+  const joinImage = heroImages[joinSlide % heroImages.length] || heroImages[0];
   const aboutText = about?.content?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
     || "Lycée St Alexandre Sauli de Muhura is a Catholic secondary school run by the Barnabite Fathers, committed to providing holistic education, moral values, and practical skills to help students build a better future.";
 
@@ -294,7 +407,14 @@ export default function HomePage() {
       <Seo title="Home" description="Quality education, moral formation, and practical training for future leaders at Lycée Saint Alexandre Sauli de Muhura." path="/" />
 
       <section className="sauli-hero" aria-label="Welcome to Lycée Saint Alexandre Sauli de Muhura">
-        <img className="sauli-hero__image" src={slides[slide].src} alt={slides[slide].alt} fetchPriority={slide === 0 ? "high" : "auto"} decoding="async" />
+        <img
+          key={heroImage}
+          className="sauli-hero__image"
+          src={heroImage}
+          alt="Lycée Saint Alexandre Sauli school community"
+          fetchPriority={slide === 0 ? "high" : "auto"}
+          decoding="async"
+        />
         <div className="sauli-hero__shade" />
         <img className="sauli-hero__saint" src="/assets/img/sauli1.jfif" alt="" aria-hidden="true" />
         <div className="sauli-container sauli-hero__content">
@@ -307,17 +427,12 @@ export default function HomePage() {
             <button className="sauli-button sauli-button--ghost" type="button" onClick={() => setActiveVideo("presentation")}><i className="bi bi-play-circle" /> Watch Presentation</button>
           </div>
         </div>
-        <button className="sauli-slide-arrow sauli-slide-arrow--previous" type="button" aria-label="Previous slide" onClick={() => setSlide((current) => (current + slides.length - 1) % slides.length)}>
+        <button className="sauli-slide-arrow sauli-slide-arrow--previous" type="button" aria-label="Previous slide" onClick={() => setSlide((current) => (current + heroImages.length - 1) % heroImages.length)}>
           <span aria-hidden="true" />
         </button>
-        <button className="sauli-slide-arrow sauli-slide-arrow--next" type="button" aria-label="Next slide" onClick={() => setSlide((current) => (current + 1) % slides.length)}>
+        <button className="sauli-slide-arrow sauli-slide-arrow--next" type="button" aria-label="Next slide" onClick={() => setSlide((current) => (current + 1) % heroImages.length)}>
           <span aria-hidden="true" />
         </button>
-        <div className="sauli-hero__dots" aria-label="Hero slides">
-          {slides.map((item, index) => (
-            <button key={item.src} type="button" className={index === slide ? "is-active" : ""} aria-label={`Show slide ${index + 1}`} aria-pressed={index === slide} onClick={() => setSlide(index)} />
-          ))}
-        </div>
       </section>
 
       <section className="sauli-highlights" aria-label="What makes our school special">
@@ -347,24 +462,46 @@ export default function HomePage() {
           </div>
         </article>
 
-        <section className="sauli-programs-card" aria-labelledby="sauli-programs-heading">
+        <section className="sauli-top-students-card" aria-labelledby="sauli-top-students-heading">
           <div className="sauli-section-heading">
             <span className="sauli-heading-mark" />
-            <div><span className="sauli-label">Learn and grow</span><h2 id="sauli-programs-heading">Our Academic Programs</h2></div>
+            <div><span className="sauli-label">Academic excellence</span><h2 id="sauli-top-students-heading">Top-performing Students</h2></div>
           </div>
-          <div className="sauli-program-grid">
-            {programCards.map((program) => (
-              <Link className="sauli-program" to={program.href} key={program.code}>
-                <span className="sauli-program__image" style={{ backgroundImage: `url("${program.image}")` }} aria-hidden="true" />
-                <span className="sauli-program__icon" aria-hidden="true">
-                  {program.code === "SOD" ? "</>" : program.code === "NIT" ? "⌁" : "▤"}
-                </span>
-                <strong>{program.name}</strong>
-                <span>Explore program <i className="bi bi-arrow-up-right" /></span>
-              </Link>
+          <div className="sauli-top-students-grid">
+            {topStudents.map((student) => (
+              <article className="sauli-top-student" key={student.label}>
+                <div className="sauli-top-student__placeholder" role="img" aria-label={student.placeholder}>
+                  <i className="bi bi-person-fill" aria-hidden="true" />
+                  <span>{student.placeholder}</span>
+                </div>
+                <div>
+                  <span><i className="bi bi-award-fill" aria-hidden="true" /> {student.label}</span>
+                  <strong>Academic excellence</strong>
+                </div>
+              </article>
             ))}
           </div>
         </section>
+      </section>
+
+      <section className="sauli-container sauli-academic-programs" aria-labelledby="sauli-programs-heading">
+        <div className="sauli-home-section-heading">
+          <div><span className="sauli-label">Learn and grow</span><h2 id="sauli-programs-heading">Our Academic Programs</h2></div>
+          <Link className="sauli-button sauli-button--outline" to="/academic">View Programs <i className="bi bi-arrow-right" /></Link>
+        </div>
+        <div className="sauli-program-grid">
+          {programCards.map((program) => (
+            <Link className="sauli-program" to={program.href} key={program.code}>
+              <span className="sauli-program__image" style={{ backgroundImage: `url("${program.image}")` }} aria-hidden="true" />
+              <span className="sauli-program__content">
+                <span className="sauli-program__meta">Academic Program · {program.code}</span>
+                <strong>{program.name}</strong>
+                <span className="sauli-program__description">{program.description}</span>
+                <span className="sauli-program__link">Explore program <i className="bi bi-arrow-right" aria-hidden="true" /></span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="sauli-home-data-section sauli-container" aria-labelledby="sauli-gallery-heading">
@@ -374,18 +511,16 @@ export default function HomePage() {
         </div>
         {homepagePhotos.length > 0 && (
           <div className="sauli-home-gallery__grid">
-            {homepagePhotos.map((photo) => {
-              const photoPath = photo.media_path || photo.image_path || photo.image_url;
-              return (
-                <Link to="/gallery" className="sauli-home-gallery__photo" key={photo.id || photoPath}>
-                  <img src={mediaUrl(photoPath)} alt={photo.title || "School gallery"} loading="lazy" decoding="async" />
-                </Link>
-              );
-            })}
+            {homepagePhotos.map((photo, index) => (
+              <HomeGalleryPhoto
+                key={photo.id || photo.media_path || photo.image_path || photo.image_url}
+                photos={homepageGalleryPhotos}
+                offset={index}
+              />
+            ))}
           </div>
         )}
         {galleryLoading && <p className="sauli-home-data-message" role="status">Loading school photos…</p>}
-        {!galleryLoading && galleryError && <p className="sauli-home-data-message" role="status">School photos are temporarily unavailable.</p>}
         {!galleryLoading && !galleryError && homepagePhotos.length === 0 && <p className="sauli-home-data-message">School photos will appear here when the gallery is updated.</p>}
       </section>
 
@@ -394,21 +529,31 @@ export default function HomePage() {
           <div><span className="sauli-label">Our school community</span><h2 id="sauli-staff-heading">Meet Our Staff</h2></div>
           <Link className="sauli-button sauli-button--outline" to="/trainers">Meet All Staff <i className="bi bi-arrow-right" /></Link>
         </div>
-        {staff.length > 0 && (
+        {homepageStaff.length > 0 && (
           <div className="sauli-home-staff__grid">
-            {staff.slice(0, 3).map((member) => (
+            {homepageStaff.map((member) => (
               <article className="sauli-home-staff__card" key={member.id || member.name}>
-                {member.image_path
-                  ? <img src={mediaUrl(member.image_path)} alt={member.name ? `Portrait of ${member.name}` : "School staff member"} loading="lazy" decoding="async" />
-                  : <span className="sauli-home-staff__placeholder"><i className="bi bi-person-fill" aria-hidden="true" /></span>}
-                <div><h3>{member.name || "Staff member"}</h3><p>{member.position || member.title || "School staff"}</p></div>
+                <div className="sauli-home-staff__photo">
+                  {getStaffPhoto(member)
+                    ? <img src={getStaffPhoto(member)} alt={member.name ? `Portrait of ${member.name}` : "School staff member"} loading="lazy" decoding="async" />
+                    : <span className="sauli-home-staff__placeholder"><i className="bi bi-person-fill" aria-hidden="true" /></span>}
+                </div>
+                <div className="sauli-home-staff__copy">
+                  <h3>{member.name || "Staff member"}</h3>
+                  <p className="sauli-home-staff__role">{member.position || member.title || "School staff"}</p>
+                  {member.bio && <p className="sauli-home-staff__bio">{member.bio}</p>}
+                  <a className="sauli-home-staff__email" href={`mailto:${member.email || schoolStaffEmail}`}>
+                    <i className="bi bi-envelope" aria-hidden="true" />
+                    <span>{member.email || schoolStaffEmail}</span>
+                  </a>
+                </div>
               </article>
             ))}
           </div>
         )}
         {staffLoading && <p className="sauli-home-data-message" role="status">Loading staff…</p>}
         {!staffLoading && staffError && <p className="sauli-home-data-message" role="status">Staff information is temporarily unavailable.</p>}
-        {!staffLoading && !staffError && staff.length === 0 && <p className="sauli-home-data-message">Staff profiles will appear here when available.</p>}
+        {!staffLoading && !staffError && homepageStaff.length === 0 && <p className="sauli-home-data-message">Staff profiles will appear here when available.</p>}
       </section>
 
       <section className="sauli-container sauli-news" aria-label="Latest news and upcoming events">
@@ -478,52 +623,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        className="sauli-home-christmas sauli-home-term-notice sauli-container"
-        aria-labelledby="sauli-home-term-notice-title"
-      >
-        <div className="sauli-home-christmas__art">
-          <img
-            className="sauli-home-christmas__noel"
-            src="/assets/img/photos/noel.webp"
-            alt="Santa Claus bringing Christmas gifts"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            className="sauli-home-christmas__cap"
-            src="/assets/img/school-santa-cap.png"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="sauli-home-christmas__copy">
-          <span className="sauli-label">Notice for parents and guardians</span>
-          <h2 id="sauli-home-term-notice-title">End of term: 18/12/2026</h2>
-          <p className="sauli-home-christmas__date">
-            The school term concludes on Friday, 18 December 2026.
-          </p>
-          <p>
-            Dear parents and guardians, thank you for your trust, encouragement, and partnership throughout this term.
-            Your continued support plays an important part in each learner's progress and wellbeing.
-          </p>
-          <p>
-            As the term comes to a close, we wish every learner and family a restful holiday. For information about
-            end-of-term reports or next-term arrangements, please contact the school office for official details.
-          </p>
-          <div className="sauli-home-christmas__greeting">
-            <strong>Merry Christmas and a blessed New Year!</strong>
-            <p>
-              May this Christmas bring peace, joy, gratitude, and hope to your homes. We wish our learners,
-              families, staff, and friends a happy holiday season and look forward to seeing you again.
-            </p>
-          </div>
+      <section className="sauli-home-christmas sauli-container" aria-label="Christmas greetings">
+        <img src="/assets/img/photos/christmas-greeting.jpg" alt="Merry Christmas" loading="lazy" decoding="async" />
+        <div>
+          <span className="sauli-label">Seasonal greetings</span>
+          <h2>Merry Christmas from our school community</h2>
+          <p>Wishing our students, families, and friends peace and joy this season.</p>
         </div>
       </section>
 
       <section className="sauli-join">
+        <img
+          key={joinImage}
+          className="sauli-join__image"
+          src={joinImage}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="sauli-join__shade" aria-hidden="true" />
         <div className="sauli-container sauli-join__content">
           <span className="sauli-join__icon"><i className="bi bi-mortarboard" /></span>
           <div><h2>Join Our School Family</h2><p>Together, let’s build a brighter future.</p></div>

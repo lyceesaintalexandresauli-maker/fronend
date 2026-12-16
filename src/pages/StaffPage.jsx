@@ -9,6 +9,15 @@ import "./StaffPage.css";
 const sortStaffByIdAsc = (members = []) =>
   [...members].sort((a, b) => Number(a?.id ?? 0) - Number(b?.id ?? 0));
 
+const staffPhotos = [
+  "/assets/img/staff/rex-8785.jpg",
+  "/assets/img/staff/rex-8786.jpg",
+  "/assets/img/staff/rex-8788.jpg",
+];
+
+const getStaffPhoto = (member, index) =>
+  staffPhotos[index] || (member.image_path ? mediaUrl(member.image_path) : "");
+
 const formatWhatsAppNumber = (phone = "") => {
   const digits = String(phone).replace(/\D/g, "");
   if (digits.startsWith("00250")) return digits.slice(2);
@@ -317,10 +326,10 @@ export default function StaffPage() {
 
                   <div className="ui-staff-body">
                     <div className="ui-staff-avatar">
-                      {member.image_path && (
+                      {getStaffPhoto(member, index) && (
                         <img
-                          src={mediaUrl(member.image_path)}
-                          alt={member.name}
+                          src={getStaffPhoto(member, index)}
+                          alt={`${member.name || "Staff member"} portrait`}
                           loading="lazy"
                           decoding="async"
                           onError={(event) => {

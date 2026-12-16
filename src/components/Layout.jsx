@@ -287,23 +287,20 @@ export default function Layout() {
       >
         <div className="container-fluid px-3 px-sm-4 d-flex align-items-center justify-content-between">
           <Link to="/" className="logo d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
-            <span className="school-logo-stack">
-              <img className="school-logo-cap" src="/assets/img/school-santa-cap.png" alt="" aria-hidden="true" />
-              <img
-                src="/assets/img/logo1.jpg"
-                alt="School Logo"
-                style={{
-                  width: "clamp(44px, 4vw, 58px)",
-                  height: "clamp(44px, 4vw, 58px)",
-                  objectFit: "contain",
-                  backgroundColor: "rgba(255,255,255,0.9)",
-                  padding: "2px",
-                  borderRadius: "12px",
-                  border: "1px solid rgba(255,255,255,0.45)",
-                  boxShadow: "0 8px 18px rgba(0,0,0,0.12)",
-                }}
-              />
-            </span>
+            <img
+              src="/assets/img/school-crest.png"
+              alt="School Logo"
+              style={{
+                width: "clamp(44px, 4vw, 58px)",
+                height: "clamp(44px, 4vw, 58px)",
+                objectFit: "contain",
+                backgroundColor: "rgba(255,255,255,0.9)",
+                padding: "2px",
+                borderRadius: "12px",
+                border: "1px solid rgba(255,255,255,0.45)",
+                boxShadow: "0 8px 18px rgba(0,0,0,0.12)",
+              }}
+            />
             <div className="d-block" style={{ minWidth: 0 }}>
               <h1
                 className="mb-0 text-white fw-bold"
@@ -356,7 +353,7 @@ export default function Layout() {
       }}>
         <div className="footer-content">
           <div className="footer-section footer-school-brand">
-            <img src="/assets/img/logo1.jpg" alt="Lycée Saint Alexandre Sauli crest" loading="lazy" decoding="async" />
+            <img src="/assets/img/school-crest.png" alt="Lycée Saint Alexandre Sauli crest" loading="lazy" decoding="async" />
             <div><strong>LYCÉE SAINT ALEXANDRE SAULI<br />DE MUHURA<br />PÈRES BARNABITES</strong><p>Quality education, moral formation, and practical training for future leaders.</p></div>
           </div>
 
