@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { mediaUrl } from "../api/client";
-import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI, galleryAPI, staffAPI } from "../api/services";
+import { eventsAPI, announcementsAPI, contentAPI, departmentsAPI, staffAPI } from "../api/services";
 import { getVideoEmbedUrl } from "../utils/helpers";
 import { useGalleryImages } from "../hooks/useGalleryHeroImage";
 import Seo from "../components/Seo";
 import HeroTypingText from "../components/HeroTypingText";
-import { mergeGalleryItems } from "../utils/galleryImages";
+import { bundledPhotos } from "../utils/galleryImages";
+import { localStaffProfiles } from "../utils/staffPhotos";
 import "./HomePage.css";
 import "./HomePage.design.css";
 
@@ -23,39 +24,7 @@ const videos = {
   history: { id: "HAD2wAsw_I8", start: 69 },
 };
 
-const staffPhotos = [
-  { name: "bonette", path: "/assets/img/staff/1778158871261_Bonette.jpg" },
-  { name: "karenzi", path: "/assets/img/staff/1778341059780_Karenzi.jpg" },
-  { name: "claude", path: "/assets/img/staff/1778341527566_Claude.jpg" },
-  { name: "fidele", path: "/assets/img/staff/1778341677631_Fidele.jpg" },
-  { name: "clever", path: "/assets/img/staff/1778341924128_Clever.jpg" },
-  { name: "antoin", path: "/assets/img/staff/1778341995367_Antoin.jpg" },
-  { name: "emile", path: "/assets/img/staff/1778342075294_Emile.jpg" },
-  { name: "anastase", path: "/assets/img/staff/1778342107124_Anastase.jpg" },
-  { name: "new", path: "/assets/img/staff/1778342290123_New.jpg" },
-  { name: "venutsie", path: "/assets/img/staff/1778342377875_Venutsie.jpg" },
-  { name: "louise", path: "/assets/img/staff/1778342442371_Louise.jpg" },
-  { name: "kwizera", path: "/assets/img/staff/1778342603322_kwizera.jpg" },
-  { name: "niyonzima", path: "/assets/img/staff/1778342944235_Niyonzima.jpg" },
-  { name: "eraste", path: "/assets/img/staff/1778342985512_Eraste.jpg" },
-  { name: "cecile", path: "/assets/img/staff/1778343316617_Cecile.jpg" },
-  { name: "musafiri", path: "/assets/img/staff/1778343351858_Musafiri.jpg" },
-  { name: "muvara", path: "/assets/img/staff/1778343405794_Muvara.jpg" },
-  { name: "pascal", path: "/assets/img/staff/1778343971938_Pascal.jpg" },
-  { name: "xavier", path: "/assets/img/staff/1778344881895_xavier.jpg" },
-  { name: "musigi", path: "/assets/img/staff/1778344935900_Musigi.jpg" },
-];
-
 const schoolStaffEmail = "lyceesaintalexandresauli@gmail.com";
-const localStaffProfiles = staffPhotos
-  .map(({ name, path }) => ({
-    id: `local-${name}`,
-    name: `${name.charAt(0).toUpperCase()}${name.slice(1)}`,
-    position: "Teacher",
-    email: schoolStaffEmail,
-    image_path: path,
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name));
 
 const normalizeStaffPhotoName = (value) =>
   String(value ?? "")
@@ -66,11 +35,7 @@ const normalizeStaffPhotoName = (value) =>
     .trim()
     .split(/\s+/);
 
-const getStaffPhoto = (member) => {
-  const nameParts = normalizeStaffPhotoName(member.name);
-  const matchingPhoto = staffPhotos.find(({ name }) => nameParts.includes(name));
-  return matchingPhoto?.path || (member.image_path ? mediaUrl(member.image_path) : "");
-};
+const getStaffPhoto = (member) => member.image_path || "";
 
 const getDate = (value) => value ? new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase() : "SCHOOL";
 const getHomepageVideoEmbedUrl = ({ id, start }) => getVideoEmbedUrl(
@@ -155,7 +120,7 @@ function HomeGalleryPhoto({ photos, offset }) {
     <Link to="/gallery" className="sauli-home-gallery__photo" aria-label={`View ${photo.title || "school gallery"} photo`}>
       <img
         key={photo.id || photoPath}
-        src={mediaUrl(photoPath)}
+        src={photoPath}
         alt={photo.alt_text || photo.title || "School gallery"}
         loading="lazy"
         decoding="async"
@@ -172,20 +137,19 @@ export default function HomePage() {
   const [departments, setDepartments] = useState([]);
   const [staff, setStaff] = useState([]);
   const [staffLoading, setStaffLoading] = useState(true);
-  const [staffError, setStaffError] = useState(false);
-  const [galleryItems, setGalleryItems] = useState([]);
-  const [galleryLoading, setGalleryLoading] = useState(true);
-  const [galleryError, setGalleryError] = useState(false);
   const [content, setContent] = useState({});
   const heroImages = useGalleryImages();
   const [slide, setSlide] = useState(0);
   const [joinSlide, setJoinSlide] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
-  const homepageStaff = staff.length
-    ? staff
-    : staffLoading || staffError
-      ? []
-      : localStaffProfiles;
+  const homepageStaff = localStaffProfiles.slice(0, 4).map((localProfile) => {
+    const matchingProfile = staff.find((member) =>
+      normalizeStaffPhotoName(member.name).includes(localProfile.name.toLowerCase())
+    );
+    return matchingProfile
+      ? { ...localProfile, ...matchingProfile, id: localProfile.id, image_path: localProfile.image_path }
+      : localProfile;
+  });
 
   useEffect(() => {
     if (heroImages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -217,20 +181,18 @@ export default function HomePage() {
   useEffect(() => {
     let active = true;
     let loadingAnnouncement = false;
-    const loadList = async (request, label, setItems, setError, setLoading) => {
+    const loadList = async (request, label, setItems, setLoading) => {
       try {
         const { data } = await request();
         const items = getResponseItems(data);
         if (!items) throw new Error(`The ${label} service returned an invalid response.`);
         if (active) {
           setItems(items);
-          if (setError) setError(false);
         }
       } catch (error) {
         console.error(`Failed to load homepage ${label}:`, error);
         if (active) {
           setItems([]);
-          if (setError) setError(true);
         }
       } finally {
         if (active && setLoading) setLoading(false);
@@ -292,26 +254,7 @@ export default function HomePage() {
 
     loadEvents();
     loadList(departmentsAPI.getAll, "departments", setDepartments);
-    loadList(staffAPI.getAll, "staff", setStaff, setStaffError, setStaffLoading);
-    galleryAPI.getAll()
-      .then(({ data }) => {
-        const items = getResponseItems(data);
-        if (!items) throw new Error("The gallery service returned an invalid response.");
-        if (active) {
-          setGalleryItems(mergeGalleryItems(items));
-          setGalleryError(false);
-        }
-      })
-      .catch((error) => {
-        console.error("Failed to load homepage gallery:", error);
-        if (active) {
-          setGalleryItems(mergeGalleryItems([]));
-          setGalleryError(true);
-        }
-      })
-      .finally(() => {
-        if (active) setGalleryLoading(false);
-      });
+    loadList(staffAPI.getAll, "staff", setStaff, setStaffLoading);
     contentAPI.getGrouped()
       .then(({ data }) => {
         if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -390,8 +333,7 @@ export default function HomePage() {
     })
     .sort((a, b) => new Date(a.date || a.start_date) - new Date(b.date || b.start_date))
     .slice(0, 2);
-  const homepageGalleryPhotos = galleryItems
-    .filter((item) => String(item?.media_type || "").toLowerCase() === "image" && (item.media_path || item.image_path || item.image_url));
+  const homepageGalleryPhotos = bundledPhotos;
   const homepagePhotos = homepageGalleryPhotos.slice(0, 4);
   const topStudents = [
     { label: "Top-performing Female Student", placeholder: "Photo of the top-performing female student will be announced" },
@@ -520,8 +462,6 @@ export default function HomePage() {
             ))}
           </div>
         )}
-        {galleryLoading && <p className="sauli-home-data-message" role="status">Loading school photos…</p>}
-        {!galleryLoading && !galleryError && homepagePhotos.length === 0 && <p className="sauli-home-data-message">School photos will appear here when the gallery is updated.</p>}
       </section>
 
       <section className="sauli-home-data-section sauli-container" aria-labelledby="sauli-staff-heading">
@@ -552,8 +492,7 @@ export default function HomePage() {
           </div>
         )}
         {staffLoading && <p className="sauli-home-data-message" role="status">Loading staff…</p>}
-        {!staffLoading && staffError && <p className="sauli-home-data-message" role="status">Staff information is temporarily unavailable.</p>}
-        {!staffLoading && !staffError && homepageStaff.length === 0 && <p className="sauli-home-data-message">Staff profiles will appear here when available.</p>}
+        {!staffLoading && homepageStaff.length === 0 && <p className="sauli-home-data-message">Staff profiles will appear here when available.</p>}
       </section>
 
       <section className="sauli-container sauli-news" aria-label="Latest news and upcoming events">

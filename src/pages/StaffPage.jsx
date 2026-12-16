@@ -1,22 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import { mediaUrl } from "../api/client";
 import { staffAPI, departmentsAPI } from "../api/services";
 import AcademicHero from "../components/AcademicHero";
+import { localStaffProfiles, staffPhotos } from "../utils/staffPhotos";
 import "./StaffPage.css";
 
 const sortStaffByIdAsc = (members = []) =>
   [...members].sort((a, b) => Number(a?.id ?? 0) - Number(b?.id ?? 0));
 
-const staffPhotos = [
-  "/assets/img/staff/rex-8785.jpg",
-  "/assets/img/staff/rex-8786.jpg",
-  "/assets/img/staff/rex-8788.jpg",
-];
-
-const getStaffPhoto = (member, index) =>
-  staffPhotos[index] || (member.image_path ? mediaUrl(member.image_path) : "");
+const getStaffPhoto = (member) => {
+  const nameParts = normalizeSearchValue(member.name).split(" ");
+  const matchingPhoto = staffPhotos.find(({ name }) => nameParts.includes(name));
+  return matchingPhoto?.path || (member.image_path ? mediaUrl(member.image_path) : "");
+};
 
 const formatWhatsAppNumber = (phone = "") => {
   const digits = String(phone).replace(/\D/g, "");
@@ -90,7 +88,6 @@ const findStaffDepartment = (member, departments) =>
 export default function StaffPage() {
   const [staff, setStaff] = useState([]);
   const [departments, setDepartments] = useState([]);
-  const [filteredStaff, setFilteredStaff] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filterDepartment, setFilterDepartment] = useState("all");
@@ -114,9 +111,9 @@ export default function StaffPage() {
         const sortedStaff = sortStaffByIdAsc(staffRes.data || []);
         setStaff(sortedStaff);
         setDepartments(deptsRes.data || []);
-        setFilteredStaff(sortedStaff);
       } catch (requestError) {
         console.error("Error loading staff information:", requestError);
+        setStaff(localStaffProfiles);
         setError(
           requestError.response?.data?.error ||
           (requestError.isAxiosError && !requestError.response
@@ -131,7 +128,7 @@ export default function StaffPage() {
     loadData();
   }, []);
 
-  useEffect(() => {
+  const filteredStaff = useMemo(() => {
     let filtered = [...staff];
 
     if (filterDepartment !== "all") {
@@ -153,7 +150,7 @@ export default function StaffPage() {
       );
     }
 
-    setFilteredStaff(sortStaffByIdAsc(filtered));
+    return sortStaffByIdAsc(filtered);
   }, [departments, filterDepartment, searchTerm, staff]);
 
   const handleStaffSearch = (value) => {
@@ -326,9 +323,9 @@ export default function StaffPage() {
 
                   <div className="ui-staff-body">
                     <div className="ui-staff-avatar">
-                      {getStaffPhoto(member, index) && (
+                      {getStaffPhoto(member) && (
                         <img
-                          src={getStaffPhoto(member, index)}
+                          src={getStaffPhoto(member)}
                           alt={`${member.name || "Staff member"} portrait`}
                           loading="lazy"
                           decoding="async"

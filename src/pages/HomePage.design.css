@@ -1923,7 +1923,7 @@ body:has(.homepage-shell) { margin: 0; }
   border-radius: 10px;
   background: #edf1f5;
 }
-.sauli-home-gallery__photo img { display: block; width: 100%; height: 100%; object-fit: cover; animation: sauli-gallery-image-in .45s ease both; transition: transform .2s ease; }
+.sauli-home-gallery__photo img { display: block; width: 100%; height: 100%; object-fit: cover; animation: sauli-gallery-image-in .75s ease-in-out both; transition: transform .2s ease; }
 .sauli-home-gallery__photo:hover img { transform: scale(1.04); }
 @keyframes sauli-gallery-image-in {
   from { opacity: .35; transform: scale(1.02); }
@@ -2023,12 +2023,17 @@ body:has(.homepage-shell) { margin: 0; }
 .sauli-home-christmas p { margin: 0; color: var(--sauli-muted); font-size: .8rem; }
 @media (max-width: 900px) {
   .sauli-home-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sauli-home-staff__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
   .sauli-home .sauli-home-section-heading { align-items: flex-start; }
   .sauli-home-gallery__photo { height: 125px; }
-  .sauli-home-staff__grid { grid-template-columns: 1fr; }
+  .sauli-home-staff__grid {
+    grid-template-columns: repeat(4, minmax(160px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .sauli-home-staff__card { scroll-snap-align: start; }
   .sauli-home-christmas { flex-direction: column; align-items: center; text-align: center; }
 }
 
